@@ -4,6 +4,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navigation from "@/react-app/components/Navigation";
 import Hero from "@/react-app/components/Hero";
 import About from "@/react-app/components/About";
+import FAQ from "@/react-app/components/FAQ";
+import PageMeta from "@/react-app/components/PageMeta";
 import { projects, personalInfo } from "@/data/portfolio";
 
 const pillars = [
@@ -51,6 +53,10 @@ const featuredWorks = projects.map((project, idx) => ({
 export default function HomePage() {
   return (
     <div className="relative w-full min-h-screen bg-[#09090b] text-[#f4f3ee] overflow-x-hidden">
+      <PageMeta
+        title="Yash Mishra — Founder & Product Engineer"
+        description="Personal portfolio of Yash Mishra. Explore Squad X, GroVize, product strategy, engineering work, and how to get in touch."
+      />
       <Navigation />
 
       <main>
@@ -181,6 +187,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <FAQ />
       </main>
 
       {/* Quiet editorial contact footer */}
@@ -238,6 +246,12 @@ export default function HomePage() {
               >
                 Email
               </a>
+              <Link
+                to="/privacy"
+                className="hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
+              >
+                Privacy
+              </Link>
             </div>
           </div>
         </div>

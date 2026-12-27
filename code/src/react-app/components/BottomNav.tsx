@@ -68,6 +68,12 @@ export default function BottomNav() {
           >
             Email
           </a>
+          <Link
+            to="/privacy"
+            className="hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
+          >
+            Privacy
+          </Link>
           <span aria-hidden="true" className="text-white/20 hidden sm:inline">
             ·
           </span>

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navigation from "@/react-app/components/Navigation";
+import PageMeta from "@/react-app/components/PageMeta";
 
 interface ImpactBullet {
   label: string;
@@ -278,6 +279,10 @@ export default function JourneyPage() {
 
   return (
     <div className="relative min-h-screen bg-[#070a0f] text-[#f4f3ee] overflow-x-hidden">
+      <PageMeta
+        title="Journey — Squad X, GroVize & Experience | Yash Mishra"
+        description="Follow Yash Mishra's journey from launching Squad X and building GroVize to competitive cricket and state-level Taekwondo discipline."
+      />
       {/* Lively animated dark atmosphere & restrained neon rim lighting */}
       <div
         aria-hidden="true"

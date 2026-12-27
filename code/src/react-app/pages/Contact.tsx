@@ -1,11 +1,34 @@
-import { useState } from "react";
+import { FormEvent, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import Navigation from "@/react-app/components/Navigation";
+import PageMeta from "@/react-app/components/PageMeta";
 import { personalInfo } from "@/data/portfolio";
 
+const COOLDOWN_KEY = "contact_last_submit_ts";
+const COOLDOWN_MS = 30_000;
+
 export default function ContactPage() {
+  const navigate = useNavigate();
+  const mountedAtRef = useRef<number>(Date.now());
+
   const [copied, setCopied] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const [error, setError] = useState("");
 
   const handleCopyEmail = async () => {
     try {
@@ -15,6 +38,69 @@ export default function ContactPage() {
     } catch {
       setCopied(false);
     }
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+
+    // Honeypot spam trap — silently ignore automated submissions
+    if (honeypot.trim().length > 0) {
+      navigate("/thank-you");
+      return;
+    }
+
+    // Timing guard — reject instant bot submissions (< 2s after page load)
+    if (Date.now() - mountedAtRef.current < 2000) {
+      setError("Please take a moment to finish your message before sending.");
+      return;
+    }
+
+    // Cooldown rate limit via localStorage
+    try {
+      const lastTs = Number(window.localStorage.getItem(COOLDOWN_KEY) || "0");
+      const remainingMs = COOLDOWN_MS - (Date.now() - lastTs);
+      if (lastTs > 0 && remainingMs > 0) {
+        const seconds = Math.ceil(remainingMs / 1000);
+        setError(`Please wait ${seconds}s before sending another message.`);
+        return;
+      }
+    } catch {
+      // Ignore storage access errors in private browsing modes
+    }
+
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanMessage = message.trim();
+
+    if (cleanName.length < 2) {
+      setError("Please enter your name.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    if (cleanMessage.length < 10) {
+      setError("Please write a short message (at least 10 characters).");
+      return;
+    }
+
+    try {
+      window.localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+    } catch {
+      // Ignore storage errors
+    }
+
+    navigate("/thank-you", {
+      state: {
+        name: cleanName,
+        email: cleanEmail,
+        message: cleanMessage,
+      },
+    });
   };
 
   const contactDetails = [
@@ -62,6 +148,11 @@ export default function ContactPage() {
 
   return (
     <div className="relative min-h-screen bg-[#070a0f] text-[#f4f3ee] overflow-x-hidden">
+      <PageMeta
+        title="Contact Yash Mishra — Product & Engineering"
+        description="Reach out to Yash Mishra via email, phone, or the spam-protected message form for Squad X, GroVize, or product and engineering opportunities."
+      />
+
       {/* Subtle animated midnight atmosphere matching Journey */}
       <div
         aria-hidden="true"
@@ -98,77 +189,192 @@ export default function ContactPage() {
               Get in touch.
             </h1>
             <p className="mt-6 text-base md:text-lg leading-[1.68] text-[#a1a1aa] max-w-[40ch]">
-              Reach out directly by email or phone for product conversations, feedback on Squad X or GroVize, or new opportunities.
+              Reach out directly by email, phone, or the message form below for product conversations, feedback on Squad X or GroVize, or new opportunities.
             </p>
+
+            {/* Direct details list */}
+            <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
+              {contactDetails.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.label}
+                    className="py-5 flex items-center justify-between gap-4"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <Icon
+                        size={17}
+                        aria-hidden="true"
+                        className="text-[#e5a93b] shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-[#a1a1aa]">
+                          {item.label}
+                        </p>
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            className="text-sm sm:text-[15px] font-medium text-[#f4f3ee] hover:text-[#e5a93b] transition-colors break-words"
+                          >
+                            {item.value}
+                          </a>
+                        ) : (
+                          <p className="text-sm sm:text-[15px] font-medium text-[#f4f3ee]">
+                            {item.value}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {item.action === "copy" && (
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 text-xs font-medium text-[#f4f3ee] border border-white/15 hover:border-[#e5a93b] hover:text-[#e5a93b] bg-[#0d131d]/70 transition-colors duration-150 whitespace-nowrap shrink-0"
+                      >
+                        {copied ? (
+                          <>
+                            <Check size={13} aria-hidden="true" className="text-[#e5a93b]" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={13} aria-hidden="true" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </motion.div>
 
-          <motion.div
+          {/* Spam-protected message form */}
+          <motion.form
+            onSubmit={handleSubmit}
+            noValidate
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 divide-y divide-white/10 border-y border-white/10"
+            className="lg:col-span-7 rounded-xl border border-white/10 bg-[#0d131d]/75 backdrop-blur-md p-6 sm:p-8 space-y-6"
           >
-            {contactDetails.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                  <div className="flex items-start sm:items-center gap-4 min-w-0">
-                    <Icon
-                      size={18}
-                      aria-hidden="true"
-                      className="text-[#e5a93b] shrink-0 mt-1 sm:mt-0"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-[#a1a1aa] mb-1">
-                        {item.label}
-                      </p>
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          className="text-base sm:text-lg font-medium text-[#f4f3ee] hover:text-[#e5a93b] transition-colors break-words"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <p className="text-base sm:text-lg font-medium text-[#f4f3ee]">
-                          {item.value}
-                        </p>
-                      )}
-                    </div>
-                  </div>
+            <div>
+              <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#f4f3ee]">
+                Send a message
+              </h2>
+              <p className="mt-1.5 text-sm text-[#a1a1aa]">
+                Prepares a clean email draft directly in your browser — nothing stored on a server.
+              </p>
+            </div>
 
-                  {item.action === "copy" && (
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-2 self-start sm:self-center min-h-[40px] px-4 py-2 text-xs font-medium text-[#f4f3ee] border border-white/15 hover:border-[#e5a93b] hover:text-[#e5a93b] bg-[#0d131d]/70 transition-colors duration-150 whitespace-nowrap shrink-0"
-                    >
-                      {copied ? (
-                        <>
-                          <Check size={14} aria-hidden="true" className="text-[#e5a93b]" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy size={14} aria-hidden="true" />
-                          <span>Copy email</span>
-                        </>
-                      )}
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </motion.div>
+            {/* Honeypot anti-spam field (hidden from real visitors) */}
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="company-website">Company website</label>
+              <input
+                id="company-website"
+                name="company_website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-name"
+                  className="block text-xs font-medium text-[#d4d4d8]"
+                >
+                  Your name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Aarav Sharma"
+                  className="w-full h-11 px-3.5 rounded-lg border border-white/15 bg-[#070a0f]/80 text-sm text-[#f4f3ee] placeholder:text-[#71717a] focus:outline-none focus:border-[#e5a93b] transition-colors"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label
+                  htmlFor="contact-email"
+                  className="block text-xs font-medium text-[#d4d4d8]"
+                >
+                  Email address
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full h-11 px-3.5 rounded-lg border border-white/15 bg-[#070a0f]/80 text-sm text-[#f4f3ee] placeholder:text-[#71717a] focus:outline-none focus:border-[#e5a93b] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="contact-message"
+                className="block text-xs font-medium text-[#d4d4d8]"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows={5}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell me about what you're building or what you'd like to discuss..."
+                className="w-full p-3.5 rounded-lg border border-white/15 bg-[#070a0f]/80 text-sm text-[#f4f3ee] placeholder:text-[#71717a] focus:outline-none focus:border-[#e5a93b] transition-colors resize-y min-h-[128px]"
+              />
+            </div>
+
+            {error && (
+              <p
+                role="alert"
+                className="text-sm text-[#fca5a5] border border-[#ef4444]/30 bg-[#ef4444]/10 rounded-lg px-4 py-2.5"
+              >
+                {error}
+              </p>
+            )}
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+              <p className="text-xs text-[#a1a1aa]">
+                Protected against automated spam. See the{" "}
+                <Link
+                  to="/privacy"
+                  className="text-[#f4f3ee] underline underline-offset-4 hover:text-[#e5a93b] transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+                .
+              </p>
+
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 text-sm font-semibold text-[#09090b] bg-[#f4f3ee] hover:bg-[#e5a93b] transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                <span>Continue</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            </div>
+          </motion.form>
         </div>
 
         {/* Connect online */}
         <section
           aria-labelledby="online-heading"
-          className="mt-20 md:mt-28 pt-14 border-t border-white/10"
+          className="mt-20 md:mt-24 pt-14 border-t border-white/10"
         >
           <p
             id="online-heading"

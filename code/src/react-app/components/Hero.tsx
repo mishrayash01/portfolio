@@ -1,19 +1,85 @@
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
 import { ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import heroVideoSrc from "@/assets/hero-video.mp4";
 
 const Hero = () => {
   const [isMuted, setIsMuted] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [videoFailed, setVideoFailed] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const userMutedRef = useRef(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let cancelled = false;
+    video.volume = 1;
+
+    // 1. Try playing with audio first (succeeds when browser permits autoplay with sound)
+    const startPlayback = async () => {
+      try {
+        video.muted = false;
+        video.defaultMuted = false;
+        await video.play();
+        if (!cancelled) {
+          setIsMuted(false);
+          setIsPlaying(true);
+        }
+      } catch {
+        // 2. Fallback to muted autoplay (always allowed by modern browsers)
+        try {
+          video.muted = true;
+          video.defaultMuted = true;
+          await video.play();
+          if (!cancelled) {
+            setIsMuted(true);
+            setIsPlaying(true);
+          }
+        } catch {
+          if (!cancelled) {
+            setIsPlaying(false);
+          }
+        }
+      }
+    };
+
+    startPlayback();
+
+    // 3. Automatically enable audio on the visitor's first interaction if they haven't manually muted
+    const unlockAudio = () => {
+      if (userMutedRef.current || !videoRef.current) return;
+      const el = videoRef.current;
+      el.muted = false;
+      el.volume = 1;
+      el.play()
+        .then(() => {
+          if (!cancelled) {
+            setIsMuted(false);
+            setIsPlaying(true);
+          }
+        })
+        .catch(() => {});
+    };
+
+    window.addEventListener("pointerdown", unlockAudio, { once: true });
+    window.addEventListener("keydown", unlockAudio, { once: true });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("pointerdown", unlockAudio);
+      window.removeEventListener("keydown", unlockAudio);
+    };
+  }, []);
 
   const toggleMute = () => {
     const video = videoRef.current;
     if (!video) return;
     const nextMuted = !isMuted;
+    userMutedRef.current = nextMuted;
     video.muted = nextMuted;
+    video.volume = 1;
     setIsMuted(nextMuted);
     if (!nextMuted && video.paused) {
       video.play().then(() => setIsPlaying(true)).catch(() => {});
@@ -36,34 +102,30 @@ const Hero = () => {
       aria-label="Introduction"
       className="relative w-full min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#09090b]"
     >
-      {/* Full-bleed intro background video */}
-      {!videoFailed ? (
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          onError={() => setVideoFailed(true)}
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-      ) : (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-[#18181b] via-[#09090b] to-[#111113]"
-        />
-      )}
+      {/* Full-bleed intro background video bundled reliably through Vite */}
+      <video
+        ref={videoRef}
+        src={heroVideoSrc}
+        poster="/og-preview.jpg"
+        autoPlay
+        loop
+        muted={isMuted}
+        playsInline
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        aria-label="Yash Mishra introduction video"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-90"
+      />
 
-      {/* Measured contrast scrims so copy stays crisp over every frame */}
+      {/* Measured contrast scrims keeping video vivid while preserving headline legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/45 to-[#09090b]/45"
+        className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/25 to-[#09090b]/35 pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#09090b]/85 via-[#09090b]/25 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-[#09090b]/75 via-[#09090b]/15 to-transparent pointer-events-none"
       />
 
       {/* Foreground hero content */}
@@ -101,47 +163,45 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Minimal, emoji-free video controls */}
-          {!videoFailed && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="flex items-center gap-3 shrink-0"
+          {/* Clean audio and playback controls */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex items-center gap-3 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-label={isMuted ? "Unmute intro video" : "Mute intro video"}
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 text-xs font-medium tracking-[0.02em] text-[#f4f3ee] bg-[#09090b]/70 hover:bg-[#09090b]/95 border border-white/25 hover:border-white/50 backdrop-blur-sm transition-colors duration-150 whitespace-nowrap"
             >
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={isMuted ? "Unmute intro video" : "Mute intro video"}
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 text-xs font-medium tracking-[0.02em] text-[#f4f3ee] bg-[#09090b]/65 hover:bg-[#09090b]/90 border border-white/20 hover:border-white/40 backdrop-blur-sm transition-colors duration-150 whitespace-nowrap"
-              >
-                {isMuted ? (
-                  <>
-                    <VolumeX size={15} aria-hidden="true" />
-                    <span>Unmute intro</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 size={15} aria-hidden="true" className="text-[#e5a93b]" />
-                    <span>Sound on</span>
-                  </>
-                )}
-              </button>
+              {isMuted ? (
+                <>
+                  <VolumeX size={15} aria-hidden="true" />
+                  <span>Tap for audio</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 size={15} aria-hidden="true" className="text-[#e5a93b]" />
+                  <span>Sound on</span>
+                </>
+              )}
+            </button>
 
-              <button
-                type="button"
-                onClick={togglePlayback}
-                aria-label={isPlaying ? "Pause intro video" : "Play intro video"}
-                className="inline-flex items-center justify-center w-11 h-11 text-[#f4f3ee] bg-[#09090b]/65 hover:bg-[#09090b]/90 border border-white/20 hover:border-white/40 backdrop-blur-sm transition-colors duration-150"
-              >
-                {isPlaying ? (
-                  <Pause size={15} aria-hidden="true" />
-                ) : (
-                  <Play size={15} aria-hidden="true" />
-                )}
-              </button>
-            </motion.div>
-          )}
+            <button
+              type="button"
+              onClick={togglePlayback}
+              aria-label={isPlaying ? "Pause intro video" : "Play intro video"}
+              className="inline-flex items-center justify-center w-11 h-11 text-[#f4f3ee] bg-[#09090b]/70 hover:bg-[#09090b]/95 border border-white/25 hover:border-white/50 backdrop-blur-sm transition-colors duration-150"
+            >
+              {isPlaying ? (
+                <Pause size={15} aria-hidden="true" />
+              ) : (
+                <Play size={15} aria-hidden="true" />
+              )}
+            </button>
+          </motion.div>
         </div>
       </div>
     </section>

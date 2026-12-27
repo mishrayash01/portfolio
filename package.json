@@ -4,9 +4,13 @@
   "workspaces": [
     "code"
   ],
+  "overrides": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
   "scripts": {
     "dev": "npm run dev --workspace=yash-mishra-portfolio",
-    "build": "npm run build --workspace=yash-mishra-portfolio",
+    "build": "npm run build --workspace=yash-mishra-portfolio && node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('code/dist','dist',{recursive:true});\"",
     "lint": "npm run lint --workspace=yash-mishra-portfolio"
   }
 }

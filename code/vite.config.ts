@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  assetsInclude: ['**/*.MP4'], // Explicitly include uppercase MP4 files
+  assetsInclude: ['**/*.mp4', '**/*.MP4'],
   plugins: [
     react(),
   ],
@@ -19,6 +19,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 5000,
   },
   resolve: {
+    dedupe: ["react", "react-dom"],
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },

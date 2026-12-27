@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navigation from "@/react-app/components/Navigation";
+import PageMeta from "@/react-app/components/PageMeta";
 import { projects, skills } from "@/data/portfolio";
 
 type ProjectItem = (typeof projects)[number];
@@ -10,7 +11,8 @@ const BACKGROUND_VIDEO_URL =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4";
 
 function getUrl(url: string) {
-  if (url.startsWith("http")) return url;
+  if (url.startsWith("https://")) return url;
+  if (url.startsWith("http://")) return url.replace("http://", "https://");
   return `https://${url}`;
 }
 
@@ -159,6 +161,10 @@ const skillGroups = [
 export default function ProjectsPage() {
   return (
     <div className="relative min-h-screen bg-[#070a0f] text-[#f4f3ee] overflow-x-hidden">
+      <PageMeta
+        title="Projects — Squad X, GroVize & Skills | Yash Mishra"
+        description="Explore shipped projects by Yash Mishra including Squad X and the GroVize ecosystem, plus product management and engineering capabilities."
+      />
       {/* Preserved background video animation with measured contrast scrims */}
       <div
         aria-hidden="true"
