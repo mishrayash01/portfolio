@@ -8,6 +8,7 @@ const Hero = () => {
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const userMutedRef = useRef(false);
+  const userPausedRef = useRef(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -15,60 +16,88 @@ const Hero = () => {
     if (!video) return;
 
     let cancelled = false;
+
+    // Enforce DOM attributes directly for Safari, iOS, Firefox, Edge & Brave compatibility
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.defaultMuted = true;
+    video.muted = true;
     video.volume = 1;
 
-    // 1. Try playing with audio first (succeeds when browser permits autoplay with sound)
-    const startPlayback = async () => {
-      try {
-        video.muted = false;
-        video.defaultMuted = false;
-        await video.play();
-        if (!cancelled) {
-          setIsMuted(false);
-          setIsPlaying(true);
-        }
-      } catch {
-        // 2. Fallback to muted autoplay (always allowed by modern browsers)
-        try {
-          video.muted = true;
-          video.defaultMuted = true;
-          await video.play();
-          if (!cancelled) {
-            setIsMuted(true);
-            setIsPlaying(true);
-          }
-        } catch {
-          if (!cancelled) {
-            setIsPlaying(false);
-          }
-        }
+    // Always start muted first — unmuted autoplay gets blocked intermittently and stalls decoders
+    const ensureMutedPlay = () => {
+      if (cancelled || userPausedRef.current) return;
+      if (!video.paused) {
+        setIsPlaying(true);
+        return;
       }
+      video.play()
+        .then(() => {
+          if (!cancelled) setIsPlaying(true);
+        })
+        .catch(() => {
+          if (!cancelled) setIsPlaying(false);
+        });
     };
 
-    startPlayback();
+    ensureMutedPlay();
 
-    // 3. Automatically enable audio on the visitor's first interaction if they haven't manually muted
-    const unlockAudio = () => {
-      if (userMutedRef.current || !videoRef.current) return;
-      const el = videoRef.current;
-      el.muted = false;
-      el.volume = 1;
-      el.play()
+    const onReady = () => ensureMutedPlay();
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") ensureMutedPlay();
+    };
+    const onPageShow = () => ensureMutedPlay();
+
+    video.addEventListener("loadedmetadata", onReady);
+    video.addEventListener("canplay", onReady);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pageshow", onPageShow);
+
+    // Enable audio on first genuine user activation (click/touchend/keydown works across iOS Safari, Chrome & Firefox)
+    const unlockAudio = (event: Event) => {
+      const target = event.target as HTMLElement | null;
+      // Do not fight explicit clicks on our own mute/pause controls
+      if (target?.closest("[data-video-control='true']")) return;
+      if (cancelled || userMutedRef.current) return;
+
+      video.muted = false;
+      video.defaultMuted = false;
+      video.removeAttribute("muted");
+      video.volume = 1;
+
+      if (userPausedRef.current) {
+        setIsMuted(false);
+        return;
+      }
+
+      video.play()
         .then(() => {
           if (!cancelled) {
             setIsMuted(false);
             setIsPlaying(true);
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          // If a browser still blocks unmuted play, revert cleanly to muted playback
+          video.muted = true;
+          video.defaultMuted = true;
+          ensureMutedPlay();
+        });
     };
 
-    window.addEventListener("pointerdown", unlockAudio, { once: true });
+    window.addEventListener("click", unlockAudio, { once: true });
+    window.addEventListener("touchend", unlockAudio, { once: true });
     window.addEventListener("keydown", unlockAudio, { once: true });
 
     return () => {
       cancelled = true;
-      window.removeEventListener("pointerdown", unlockAudio);
+      video.removeEventListener("loadedmetadata", onReady);
+      video.removeEventListener("canplay", onReady);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("click", unlockAudio);
+      window.removeEventListener("touchend", unlockAudio);
       window.removeEventListener("keydown", unlockAudio);
     };
   }, []);
@@ -79,9 +108,17 @@ const Hero = () => {
     const nextMuted = !isMuted;
     userMutedRef.current = nextMuted;
     video.muted = nextMuted;
-    video.volume = 1;
+    video.defaultMuted = nextMuted;
+    if (nextMuted) {
+      video.setAttribute("muted", "");
+    } else {
+      video.removeAttribute("muted");
+      video.volume = 1;
+    }
     setIsMuted(nextMuted);
+
     if (!nextMuted && video.paused) {
+      userPausedRef.current = false;
       video.play().then(() => setIsPlaying(true)).catch(() => {});
     }
   };
@@ -90,8 +127,10 @@ const Hero = () => {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
+      userPausedRef.current = false;
       video.play().then(() => setIsPlaying(true)).catch(() => {});
     } else {
+      userPausedRef.current = true;
       video.pause();
       setIsPlaying(false);
     }
@@ -102,16 +141,18 @@ const Hero = () => {
       aria-label="Introduction"
       className="relative w-full min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#09090b]"
     >
-      {/* Full-bleed intro background video bundled reliably through Vite */}
+      {/* Cross-browser intro background video (always muted on mount for guaranteed autoplay) */}
       <video
         ref={videoRef}
         src={heroVideoSrc}
         poster="/og-preview.jpg"
         autoPlay
         loop
-        muted={isMuted}
+        muted
         playsInline
         preload="auto"
+        disablePictureInPicture
+        controls={false}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         aria-label="Yash Mishra introduction video"
@@ -172,6 +213,7 @@ const Hero = () => {
           >
             <button
               type="button"
+              data-video-control="true"
               onClick={toggleMute}
               aria-label={isMuted ? "Unmute intro video" : "Mute intro video"}
               className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 text-xs font-medium tracking-[0.02em] text-[#f4f3ee] bg-[#09090b]/70 hover:bg-[#09090b]/95 border border-white/25 hover:border-white/50 backdrop-blur-sm transition-colors duration-150 whitespace-nowrap"
@@ -191,6 +233,7 @@ const Hero = () => {
 
             <button
               type="button"
+              data-video-control="true"
               onClick={togglePlayback}
               aria-label={isPlaying ? "Pause intro video" : "Play intro video"}
               className="inline-flex items-center justify-center w-11 h-11 text-[#f4f3ee] bg-[#09090b]/70 hover:bg-[#09090b]/95 border border-white/25 hover:border-white/50 backdrop-blur-sm transition-colors duration-150"

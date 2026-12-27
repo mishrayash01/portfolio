@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -159,6 +160,43 @@ const skillGroups = [
 ];
 
 export default function ProjectsPage() {
+  const bgVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = bgVideoRef.current;
+    if (!video) return;
+
+    let cancelled = false;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.defaultMuted = true;
+    video.muted = true;
+
+    const tryPlay = () => {
+      if (cancelled || !video.paused) return;
+      video.play().catch(() => {});
+    };
+
+    tryPlay();
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") tryPlay();
+    };
+
+    video.addEventListener("loadedmetadata", tryPlay);
+    video.addEventListener("canplay", tryPlay);
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pageshow", tryPlay);
+
+    return () => {
+      cancelled = true;
+      video.removeEventListener("loadedmetadata", tryPlay);
+      video.removeEventListener("canplay", tryPlay);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pageshow", tryPlay);
+    };
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-[#070a0f] text-[#f4f3ee] overflow-x-hidden">
       <PageMeta
@@ -171,14 +209,18 @@ export default function ProjectsPage() {
         className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
       >
         <video
+          ref={bgVideoRef}
+          src={BACKGROUND_VIDEO_URL}
+          poster="/og-preview.jpg"
           autoPlay
           loop
           muted
           playsInline
+          preload="auto"
+          disablePictureInPicture
+          controls={false}
           className="absolute inset-0 w-full h-full object-cover opacity-35"
-        >
-          <source src={BACKGROUND_VIDEO_URL} type="video/mp4" />
-        </video>
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-[#070a0f]/75 via-[#070a0f]/70 to-[#070a0f]/95" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(56,189,248,0.1),transparent_70%)]" />
       </div>
