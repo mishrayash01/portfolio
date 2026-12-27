@@ -1,59 +1,81 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router";
+import { motion } from "framer-motion";
+import { personalInfo } from "@/data/portfolio";
+
+const links = [
+  { name: "Home", path: "/" },
+  { name: "Journey", path: "/experience" },
+  { name: "Projects", path: "/projects" },
+  { name: "Contact", path: "/contact" },
+];
 
 export default function BottomNav() {
-  const location = useLocation();
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
-  const links = [
-    { name: "Home", path: "/" },
-    { name: "Journey", path: "/experience" },
-    { name: "Projects", path: "/projects" },
-    { name: "Contact", path: "/contact" },
-  ];
+  const { pathname } = useLocation();
 
   return (
-    <div className="w-full flex justify-center py-12 mt-auto">
-      <motion.nav
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        onMouseLeave={() => setHoveredIndex(null)}
-        className="px-6 py-3 rounded-full flex gap-2 sm:gap-4 relative bg-[#131313] shadow-[6px_6px_12px_#0a0a0a,-6px_-6px_12px_#1c1c1c]"
-      >
-        {links.map((link, index) => {
-          const isActive =
-            location.pathname === link.path ||
-            (link.path !== "/" && location.pathname.startsWith(link.path));
+    <footer className="relative z-10 w-full mt-auto bg-[#070a0f]/85 backdrop-blur-md border-t border-white/10">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-7 gap-y-3">
+          {links.map((link) => {
+            const isActive =
+              pathname === link.path ||
+              (link.path !== "/" && pathname.startsWith(link.path));
 
-          return (
-            <Link
-              key={link.name}
-              to={link.path}
-              className="relative z-10"
-              onMouseEnter={() => setHoveredIndex(index)}
-            >
-              {hoveredIndex === index && (
-                <motion.div
-                  layoutId="navHover"
-                  className="absolute inset-0 bg-white/10 rounded-full -z-10 shadow-inner"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                />
-              )}
-              <div
-                className={`text-sm font-medium tracking-wide px-4 py-2 transition-colors duration-300 ${
-                  isActive || hoveredIndex === index
-                    ? "text-white"
-                    : "text-gray-500"
+            return (
+              <Link
+                key={link.path}
+                to={link.path}
+                className={`relative py-1 text-sm font-medium whitespace-nowrap transition-colors duration-150 ${
+                  isActive
+                    ? "text-[#f4f3ee]"
+                    : "text-[#a1a1aa] hover:text-[#f4f3ee]"
                 }`}
               >
                 {link.name}
-              </div>
-            </Link>
-          );
-        })}
-      </motion.nav>
-    </div>
+                {isActive && (
+                  <motion.span
+                    layoutId="footerNavUnderline"
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#e5a93b]"
+                  />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#a1a1aa]">
+          <a
+            href="https://github.com/mishrayash01"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/yash-mishra-b90782332/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={`mailto:${personalInfo.email}`}
+            className="hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
+          >
+            Email
+          </a>
+          <span aria-hidden="true" className="text-white/20 hidden sm:inline">
+            ·
+          </span>
+          <span className="text-xs text-[#a1a1aa]/80 whitespace-nowrap">
+            © {new Date().getFullYear()} Yash Mishra
+          </span>
+        </div>
+      </div>
+    </footer>
   );
 }

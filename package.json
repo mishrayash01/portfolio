@@ -1,18 +1,12 @@
 {
   "name": "mocha-app-root",
   "private": true,
+  "workspaces": [
+    "code"
+  ],
   "scripts": {
-    "dev": "cd code && npm run dev",
-    "build": "cd code && npm install && npm run build"
-  },
-  "devDependencies": {
-    "autoprefixer": "^10.5.0",
-    "postcss": "^8.5.14",
-    "tailwindcss": "^4.3.0",
-    "typescript": "^6.0.3"
-  },
-  "dependencies": {
-    "framer-motion": "^12.38.0",
-    "lucide-react": "^1.16.0"
+    "dev": "npm run dev --workspace=yash-mishra-portfolio",
+    "build": "npm run build --workspace=yash-mishra-portfolio",
+    "lint": "npm run lint --workspace=yash-mishra-portfolio"
   }
 }

@@ -4,31 +4,53 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 45 22% 85%; /* #DEDBC8 warm cream approx */
-    --primary: 45 22% 85%;
-    --secondary: 0 0% 63%;
+    --background: 240 10% 4%; /* #09090b obsidian canvas */
+    --foreground: 48 18% 95%; /* #f4f3ee warm bone ink */
+    --primary: 48 18% 95%;
+    --secondary: 240 5% 65%; /* #a1a1aa muted zinc */
+    --accent: 38 77% 56%; /* #e5a93b warm amber */
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Manrope', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
 
   html {
-    background-color: #000000;
+    background-color: #09090b;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply antialiased text-[#DEDBC8];
-    background-color: #000000;
-    font-family: 'Almarai', sans-serif;
+    @apply antialiased text-[#f4f3ee];
+    background-color: #09090b;
+    font-family: var(--font-sans);
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply text-primary;
+    font-family: var(--font-display);
+    color: #f4f3ee;
+    text-wrap: balance;
   }
-  
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-index {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
   .font-accent {
-    font-family: 'Instrument Serif', serif;
+    font-family: var(--font-display);
     font-style: italic;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e5a93b;
+    outline-offset: 2px;
   }
 }
 

@@ -1,191 +1,293 @@
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { ExternalLink, Code } from "lucide-react";
+import { Link } from "react-router";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navigation from "@/react-app/components/Navigation";
 import { projects, skills } from "@/data/portfolio";
 
-function ProjectCard({ project, index }: { project: any; index: number }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+type ProjectItem = (typeof projects)[number];
 
-  // Helper to ensure URL is valid and absolute
-  const getUrl = (url: string) => {
-    if (url.startsWith('http')) return url;
-    return `https://${url}`;
-  };
+const BACKGROUND_VIDEO_URL =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4";
 
+function getUrl(url: string) {
+  if (url.startsWith("http")) return url;
+  return `https://${url}`;
+}
+
+function getCategory(title: string) {
+  if (title === "Squad X") return "Real-Time Web App · Launch";
+  if (title === "GroVize Merchant") return "B2B SaaS · Inventory & Billing";
+  if (title.startsWith("GroVize Mart")) return "B2C Marketplace · Mobile-First";
+  return "Web · Brand & Lead Generation";
+}
+
+function ProjectCard({
+  project,
+  index,
+  featured = false,
+}: {
+  project: ProjectItem;
+  index: number;
+  featured?: boolean;
+}) {
   const projectUrl = getUrl(project.url);
+  const idx = String(index + 1).padStart(2, "0");
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      whileHover={{ scale: 1.03, y: -10 }}
-      className="glass-card p-8 rounded-2xl hover:glow-border-emerald transition-all duration-300 h-full flex flex-col"
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{
+        duration: 0.5,
+        delay: Math.min(index * 0.06, 0.24),
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      whileHover={{ y: -4 }}
+      className={`group flex flex-col h-full rounded-xl border backdrop-blur-md p-6 sm:p-8 transition-all duration-200 ${
+        featured
+          ? "md:col-span-2 lg:col-span-3 bg-[#10141e]/80 border-[#e5a93b]/40 hover:border-[#e5a93b]/75 shadow-[0_0_36px_-14px_rgba(229,169,59,0.28)]"
+          : "bg-[#0d121b]/75 border-white/10 hover:border-[#38bdf8]/45 hover:bg-[#101724]/85 hover:shadow-[0_0_28px_-14px_rgba(56,189,248,0.28)]"
+      }`}
     >
-      <div className="flex items-start justify-between mb-4">
-        <div className="neuro-card p-3 rounded-xl glow-border-blue">
-          <Code size={24} className="text-blue-400" />
+      {/* Quiet unboxed metadata header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs mb-5">
+        <div className="flex items-center gap-2 text-[#a1a1aa]">
+          <span
+            className={`font-mono-index ${
+              featured ? "text-[#e5a93b]" : "text-[#38bdf8]"
+            }`}
+          >
+            {idx}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{getCategory(project.title)}</span>
         </div>
-        <motion.a
-          href={projectUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.1, rotate: 5 }}
-          whileTap={{ scale: 0.9 }}
-          className="neuro-card p-3 rounded-xl hover:glow-border-emerald transition-all duration-300"
-        >
-          <ExternalLink size={20} className="text-emerald-400" />
-        </motion.a>
+
+        {featured && (
+          <span className="font-mono-index text-[#f4f3ee]/90">
+            ~150 clicks on opening day
+          </span>
+        )}
       </div>
 
-      <h3 className="text-2xl font-bold mb-3 text-white glow-text">{project.title}</h3>
-
-      <div className="mb-4">
-        <p className="text-emerald-400 font-medium text-sm">{project.stack}</p>
-      </div>
-
-      <div className="flex-1">
-        {project.description.map((desc: string, i: number) => (
-          <p key={i} className="text-gray-300 mb-3 leading-relaxed">
-            {desc}
+      <div
+        className={`flex-1 ${
+          featured
+            ? "grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
+            : "flex flex-col"
+        }`}
+      >
+        <div className={featured ? "lg:col-span-5" : ""}>
+          <h2
+            className={`font-display font-semibold tracking-[-0.02em] leading-[1.15] text-[#f4f3ee] ${
+              featured ? "text-3xl sm:text-4xl" : "text-2xl"
+            }`}
+          >
+            {project.title}
+          </h2>
+          <p className="mt-2.5 text-xs sm:text-sm text-[#a1a1aa] leading-[1.55]">
+            {project.stack}
           </p>
-        ))}
+        </div>
+
+        <div
+          className={`space-y-3 text-sm sm:text-[15px] leading-[1.68] text-[#d4d4d8]/85 ${
+            featured ? "lg:col-span-7" : "mt-5 flex-1"
+          }`}
+        >
+          {project.description.map((desc, i) => (
+            <p key={i}>{desc}</p>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-4 pt-4 border-t border-gray-800">
+      <div className="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
         <a
           href={projectUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-400 hover:text-blue-300 transition-colors duration-300 text-sm font-medium"
+          className={`inline-flex items-center gap-2 text-sm font-medium transition-colors duration-150 ${
+            featured
+              ? "text-[#f4f3ee] hover:text-[#e5a93b]"
+              : "text-[#f4f3ee] hover:text-[#38bdf8]"
+          }`}
         >
-          View Project →
+          <span>Visit live site</span>
+          <ArrowUpRight
+            size={16}
+            aria-hidden="true"
+            className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
         </a>
+
+        <span className="text-xs text-[#a1a1aa] truncate max-w-[180px] sm:max-w-[260px]">
+          {projectUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+        </span>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
-function SkillCategory({ title, skills: skillList, color, delay }: { title: string; skills: string[]; color: string; delay: number }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay }}
-      className="glass-card p-6 rounded-2xl"
-    >
-      <h3 className={`text-xl font-bold mb-4 ${color}`}>{title}</h3>
-      <div className="flex flex-wrap gap-2">
-        {skillList.map((skill, index) => (
-          <motion.span
-            key={index}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ duration: 0.4, delay: delay + index * 0.05 }}
-            whileHover={{ scale: 1.1 }}
-            className="neuro-card px-4 py-2 rounded-lg text-sm hover:glow-border-emerald transition-all duration-300"
-          >
-            {skill}
-          </motion.span>
-        ))}
-      </div>
-    </motion.div>
-  );
-}
+const skillGroups = [
+  {
+    index: "01",
+    title: "Product Management",
+    accent: "text-[#e5a93b]",
+    items: skills.productManagement,
+  },
+  {
+    index: "02",
+    title: "Technical Stack",
+    accent: "text-[#38bdf8]",
+    items: skills.technicalStack,
+  },
+  {
+    index: "03",
+    title: "Tools",
+    accent: "text-[#e5a93b]",
+    items: skills.tools,
+  },
+  {
+    index: "04",
+    title: "Leadership & Execution",
+    accent: "text-[#38bdf8]",
+    items: skills.softSkills,
+  },
+];
 
 export default function ProjectsPage() {
-  const videoUrl = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4";
-
   return (
-    <div className="min-h-screen relative bg-black">
-      {/* Background Animation moved from Home */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <video 
-          autoPlay 
-          loop 
-          muted 
-          playsInline 
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
+    <div className="relative min-h-screen bg-[#070a0f] text-[#f4f3ee] overflow-x-hidden">
+      {/* Preserved background video animation with measured contrast scrims */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover opacity-35"
         >
-          <source src={videoUrl} type="video/mp4" />
+          <source src={BACKGROUND_VIDEO_URL} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 noise-overlay pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/80 to-black pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070a0f]/75 via-[#070a0f]/70 to-[#070a0f]/95" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(56,189,248,0.1),transparent_70%)]" />
       </div>
-      
-      <div className="relative z-10">
-        <Navigation />
-        
-        <div className="pt-32 pb-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-20"
-          >
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 glow-text">
-              My Projects
-            </h1>
-            <p className="text-xl text-gray-400">
-              Building solutions that matter
-            </p>
-          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-            {projects.map((project, index) => (
-              <ProjectCard key={index} project={project} index={index} />
+      <Navigation />
+
+      <main className="relative z-10 max-w-6xl mx-auto px-6 md:px-10 pt-32 md:pt-40 pb-24 md:pb-32">
+        {/* Editorial Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-3xl pb-14 md:pb-16 border-b border-white/10"
+        >
+          <p className="text-sm font-medium text-[#a1a1aa] mb-4">Projects</p>
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.03em] leading-[1.06] text-[#f4f3ee]">
+            Products shipped and systems in motion.
+          </h1>
+          <p className="mt-6 text-base md:text-lg leading-[1.68] text-[#d4d4d8]/85 max-w-[54ch]">
+            From real-time sports draft rooms to hyperlocal retail tools — built from user conversations through live deployment.
+          </p>
+        </motion.div>
+
+        {/* Project Grid — Squad X featured full-width, GroVize builds balanced below */}
+        <section
+          aria-label="Project list"
+          className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7 items-stretch"
+        >
+          {projects.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={index}
+              featured={index === 0}
+            />
+          ))}
+        </section>
+
+        {/* Skills & Expertise — clean hairline editorial matrix (zero pill clutter) */}
+        <section
+          aria-labelledby="skills-heading"
+          className="mt-24 md:mt-32 pt-16 border-t border-white/10"
+        >
+          <div className="max-w-xl mb-12 md:mb-14">
+            <p className="text-sm font-medium text-[#a1a1aa] mb-3">
+              Capabilities
+            </p>
+            <h2
+              id="skills-heading"
+              className="font-display text-3xl md:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#f4f3ee]"
+            >
+              Skills &amp; toolkit
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+            {skillGroups.map((group, idx) => (
+              <motion.div
+                key={group.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.05,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="pt-6 border-t border-white/10"
+              >
+                <div className="flex items-center gap-3 mb-5">
+                  <span className={`font-mono-index text-xs ${group.accent}`}>
+                    {group.index}
+                  </span>
+                  <h3 className="font-display text-xl font-medium tracking-[-0.015em] text-[#f4f3ee]">
+                    {group.title}
+                  </h3>
+                </div>
+
+                <ul className="space-y-2.5 text-sm sm:text-[15px] leading-[1.6] text-[#d4d4d8]/85">
+                  {group.items.map((skill) => (
+                    <li
+                      key={skill}
+                      className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5 last:border-b-0 last:pb-0 transition-colors hover:text-[#f4f3ee]"
+                    >
+                      <span>{skill}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
             ))}
           </div>
+        </section>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mb-12"
-          >
-            <h2 className="text-4xl font-bold mb-8 text-center glow-text">
-              Skills & Expertise
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <SkillCategory
-              title="Product Management"
-              skills={skills.productManagement}
-              color="text-emerald-400"
-              delay={0.5}
-            />
-            <SkillCategory
-              title="Technical Stack"
-              skills={skills.technicalStack}
-              color="text-blue-400"
-              delay={0.6}
-            />
-            <SkillCategory
-              title="Tools"
-              skills={skills.tools}
-              color="text-amber-400"
-              delay={0.7}
-            />
-            <SkillCategory
-              title="Soft Skills"
-              skills={skills.softSkills}
-              color="text-purple-400"
-              delay={0.8}
-            />
+        {/* Quiet closing link band */}
+        <div className="mt-20 md:mt-24 pt-10 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <p className="text-sm md:text-base text-[#a1a1aa]">
+            Curious how these products evolved step by step?
+          </p>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              to="/experience"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#f4f3ee] hover:text-[#e5a93b] transition-colors border-b border-white/25 hover:border-[#e5a93b] pb-1 whitespace-nowrap"
+            >
+              <span>Read the Journey</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#a1a1aa] hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
+            >
+              <span>Get in touch</span>
+            </Link>
           </div>
         </div>
-      </div>
-      </div>
+      </main>
     </div>
   );
 }

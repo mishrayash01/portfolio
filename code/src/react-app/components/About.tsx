@@ -1,56 +1,60 @@
 import { motion } from "framer-motion";
 
+const overview = [
+  { label: "Current build", value: "Squad X & GroVize" },
+  { label: "Focus", value: "Product strategy, web engineering & AI workflows" },
+  { label: "Education", value: "B.Tech IT, AKGEC" },
+  { label: "Based in", value: "Delhi, India" },
+];
+
 const About = () => {
-  const text = "As an Information Technology undergrad at AKGEC, my focus is on the intersection of product strategy and engineering. I build scalable, data-driven platforms that solve real-world problems, always optimizing for user acquisition and business growth.";
-  const words = text.split(" ");
-
   return (
-    <section className="relative w-full min-h-[70vh] flex flex-col items-center justify-center bg-gradient-to-b from-black to-zinc-950 px-6 py-24 md:py-32 z-20">
-      <div className="max-w-4xl w-full flex flex-col items-center text-center">
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-sm md:text-base font-semibold tracking-[0.3em] text-white/50 uppercase mb-8 md:mb-12"
-        >
-          About Me
-        </motion.p>
-
-        <motion.h2
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={{
-            visible: { transition: { staggerChildren: 0.04 } }
-          }}
-          className="text-2xl md:text-4xl lg:text-5xl leading-relaxed md:leading-snug text-white/90"
-          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-        >
-          {words.map((word, index) => (
-            <motion.span
-              key={index}
-              className="inline-block mr-[0.25em] font-light"
-              variants={{
-                hidden: { opacity: 0, y: 20, filter: "blur(8px)" },
-                visible: {
-                  opacity: 1,
-                  y: 0,
-                  filter: "blur(0px)",
-                  transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
-                }
-              }}
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="relative w-full bg-[#09090b] py-24 md:py-32"
+    >
+      <div className="max-w-6xl mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-4">
+            <h2
+              id="about-heading"
+              className="text-sm font-medium tracking-[0.02em] text-[#a1a1aa]"
             >
-              {word}
-            </motion.span>
+              About
+            </h2>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-8"
+          >
+            <p className="font-display text-2xl md:text-[2.1rem] lg:text-[2.35rem] font-medium leading-[1.32] tracking-[-0.02em] text-[#f4f3ee] max-w-[34ch]">
+              As an Information Technology undergrad at AKGEC, I work where product strategy meets engineering.
+            </p>
+            <p className="mt-6 text-base md:text-lg leading-[1.7] text-[#a1a1aa] max-w-[60ch]">
+              Before writing code, I spend time understanding the people who will actually use the product. From interviewing Kirana store owners about inventory leakage to shipping full-stack MVPs with AI-assisted workflows, I build software focused on real adoption and measurable business outcomes.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Clean editorial summary row */}
+        <div className="mt-16 md:mt-24 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+          {overview.map((item) => (
+            <div key={item.label} className="space-y-1.5">
+              <p className="text-xs font-medium tracking-[0.02em] text-[#a1a1aa]">
+                {item.label}
+              </p>
+              <p className="text-sm md:text-[15px] leading-[1.55] text-[#f4f3ee]">
+                {item.value}
+              </p>
+            </div>
           ))}
-        </motion.h2>
-
+        </div>
       </div>
-
-      {/* Subtle top border fade effect (Alternative to gradient) */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
     </section>
   );
 };

@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Yash Mishra",
   title: "Product Manager & SaaS Developer",
-  location: "Ghaziabad / Lucknow, India",
+  location: "Delhi, India",
   phone: "+91 8840222181",
   email: "yashmishra1102005@gmail.com",
   linkedin: "linkedin.com/in/yash-mishra",
@@ -32,7 +32,7 @@ export const experience = [
     role: "Founder & Product Lead",
     company: "GravWee (Early-Stage SaaS Startup)",
     duration: "Aug 2023 — Present",
-    location: "Ghaziabad, India",
+    location: "Delhi, India",
     achievements: [
       "Spearheaded end-to-end product vision and execution for GravWee, a dual-platform B2B/B2C SaaS solution targeting local businesses and consumers, driving the Product Lifecycle from ideation to MVP launch.",
       "Conducted extensive user research by onboarding 200+ local retailers, cafe owners, and end users — gathering data-driven insights to inform the Microsoft Azure-hosted SaaS ecosystem design.",
@@ -45,6 +45,15 @@ export const experience = [
 ];
 
 export const projects = [
+  {
+    title: "Squad X",
+    stack: "Real-Time State, Code-Based Rooms, Vercel",
+    url: "https://squadx-alpha.vercel.app",
+    description: [
+      "Modernized local sports and fantasy league player auctions, replacing slow Excel sheets shared over screen share or WhatsApp with a live room-based bidding platform (~150 clicks on opening day).",
+      "Built code-based room onboarding so only the host needs an account, paired with a synchronized 1–2–3 countdown engine to handle concurrent bidding without race conditions or device-clock drift.",
+    ],
+  },
   {
     title: "GroVize Merchant",
     stack: "Low-Code Development, AI Logic Integration, Vercel",
