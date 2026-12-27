@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router";
 import { ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import heroVideoSrc from "@/assets/hero-video.mp4";
+import heroPosterSrc from "@/assets/hero-poster.jpg";
 
 const Hero = () => {
   const [isMuted, setIsMuted] = useState(true);
@@ -17,7 +18,7 @@ const Hero = () => {
 
     let cancelled = false;
 
-    // Enforce DOM attributes directly for Safari, iOS, Firefox, Edge & Brave compatibility
+    // Enforce DOM attributes directly for iOS Safari, Android Chrome, Firefox, Edge & Brave
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
@@ -25,7 +26,6 @@ const Hero = () => {
     video.muted = true;
     video.volume = 1;
 
-    // Always start muted first — unmuted autoplay gets blocked intermittently and stalls decoders
     const ensureMutedPlay = () => {
       if (cancelled || userPausedRef.current) return;
       if (!video.paused) {
@@ -50,14 +50,14 @@ const Hero = () => {
     const onPageShow = () => ensureMutedPlay();
 
     video.addEventListener("loadedmetadata", onReady);
+    video.addEventListener("loadeddata", onReady);
     video.addEventListener("canplay", onReady);
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("pageshow", onPageShow);
 
-    // Enable audio on first genuine user activation (click/touchend/keydown works across iOS Safari, Chrome & Firefox)
+    // Enable audio on first genuine user activation (works across iOS Safari, Android Chrome & desktop)
     const unlockAudio = (event: Event) => {
       const target = event.target as HTMLElement | null;
-      // Do not fight explicit clicks on our own mute/pause controls
       if (target?.closest("[data-video-control='true']")) return;
       if (cancelled || userMutedRef.current) return;
 
@@ -79,7 +79,6 @@ const Hero = () => {
           }
         })
         .catch(() => {
-          // If a browser still blocks unmuted play, revert cleanly to muted playback
           video.muted = true;
           video.defaultMuted = true;
           ensureMutedPlay();
@@ -93,6 +92,7 @@ const Hero = () => {
     return () => {
       cancelled = true;
       video.removeEventListener("loadedmetadata", onReady);
+      video.removeEventListener("loadeddata", onReady);
       video.removeEventListener("canplay", onReady);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pageshow", onPageShow);
@@ -139,34 +139,35 @@ const Hero = () => {
   return (
     <section
       aria-label="Introduction"
-      className="relative w-full min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#09090b]"
+      className="relative isolate w-full min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#09090b]"
     >
-      {/* Cross-browser intro background video (always muted on mount for guaranteed autoplay) */}
+      {/* Dedicated GPU layer with explicit z-0 so mobile Safari/Chrome never paint video behind parent background */}
       <video
         ref={videoRef}
         src={heroVideoSrc}
-        poster="/og-preview.jpg"
+        poster={heroPosterSrc}
         autoPlay
         loop
         muted
         playsInline
         preload="auto"
         disablePictureInPicture
+        disableRemotePlayback
         controls={false}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         aria-label="Yash Mishra introduction video"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-90"
+        className="absolute inset-0 z-0 w-full h-full object-cover object-center opacity-95 transform-gpu"
       />
 
-      {/* Measured contrast scrims keeping video vivid while preserving headline legibility */}
+      {/* Explicit z-[1] scrims; horizontal scrim applied on desktop only so narrow mobile viewports stay bright */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/25 to-[#09090b]/35 pointer-events-none"
+        className="absolute inset-0 z-[1] bg-gradient-to-t from-[#09090b] via-[#09090b]/25 to-[#09090b]/25 pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#09090b]/75 via-[#09090b]/15 to-transparent pointer-events-none"
+        className="hidden md:block absolute inset-0 z-[1] bg-gradient-to-r from-[#09090b]/70 via-[#09090b]/15 to-transparent pointer-events-none"
       />
 
       {/* Foreground hero content */}
