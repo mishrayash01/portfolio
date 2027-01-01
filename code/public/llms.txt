@@ -1,20 +1,31 @@
 # Yash Mishra — Portfolio
 
-> Founder, Product Engineer, and Information Technology undergraduate based in Delhi, India (studying at AKGEC, Ghaziabad; originally from Montfort Inter College, Lucknow). Builds 0-to-1 software products at the intersection of product strategy, rapid web engineering, and AI-assisted development.
+> Builder & Engineer. B.Tech IT undergraduate at AKGEC, Ghaziabad, based in Delhi, India — turning messy B2B workflows into shipped 0→1 products.
 
 ## Canonical Site & Pages
 - **Portfolio (Vercel):** https://portfolio-navy-chi-383nn8ane7.vercel.app/
 - **Journey / Experience:** https://portfolio-navy-chi-383nn8ane7.vercel.app/experience
 - **Projects & Skills:** https://portfolio-navy-chi-383nn8ane7.vercel.app/projects
+- **Compliance Shield Case Study:** https://portfolio-navy-chi-383nn8ane7.vercel.app/projects/compliance-shield
+- **PM Artifacts Library:** https://portfolio-navy-chi-383nn8ane7.vercel.app/artifacts
+- **Compliance Shield v2 PRD:** https://portfolio-navy-chi-383nn8ane7.vercel.app/artifacts/compliance-shield-v2-prd
+- **Product Teardown & RICE Matrix:** https://portfolio-navy-chi-383nn8ane7.vercel.app/artifacts/rice-prioritization-teardown
 - **Contact:** https://portfolio-navy-chi-383nn8ane7.vercel.app/contact
 - **Privacy Policy:** https://portfolio-navy-chi-383nn8ane7.vercel.app/privacy
 - **Sitemap:** https://portfolio-navy-chi-383nn8ane7.vercel.app/sitemap.xml
 - **Alternate Mirror:** https://yashmishra.cloud.run/
 
 ## About
-Yash Mishra works where product strategy meets hands-on software engineering. Before writing code, he prioritizes direct user discovery — mapping workflows, validating pain points with real people, and shipping working MVPs quickly to test the riskiest assumptions. He is open to Product Management, Associate Product Manager (APM), Founder's Office, and product-minded frontend roles.
+Yash Mishra treats building software as a product-learning loop, not a coding checklist. He starts with direct operator discovery (30+ in-person merchant interviews), defines tight scope with PRDs and explicit non-goals, scores trade-offs transparently via RICE, prototypes working flows fast enough to reveal real behavior, and documents failed bets honestly as post-mortems.
 
 ## Projects
+
+### Compliance Shield — B2B GST Reconciliation & ITC Protection (Featured B2B Case Study)
+- **Problem:** GST mismatches silently drain Input Tax Credit (ITC) when supplier invoices go unfiled or carry tax-rate and value gaps before GSTR-3B and Section 16(4) deadlines.
+- **Solution & Tech Stack:** Automates Purchase Register (.xlsx, .csv, .pdf, .docx) vs. GSTR-2B Statement (.json, .xlsx, .csv) reconciliation with schema validation, deterministic 5-status classification (`MATCHED`, `TAX_RATE_MISMATCH`, `AMOUNT_MISMATCH`, `MISSING_IN_GSTR2B`, `MISSING_IN_BOOKS`), Section 16(2)(aa) ITC at Risk calculation, audit-ready exports, and one-click WhatsApp vendor nudges. Built with Next.js, TypeScript, Firebase, and schema validation workflows.
+- **Live Demo:** https://complianceshield.cloud.run
+- **Case Study:** https://portfolio-navy-chi-383nn8ane7.vercel.app/projects/compliance-shield
+- **GitHub:** https://github.com/mishrayash01
 
 ### Squad X — Real-Time Sports Auction Platform
 - **Problem:** Local sports tournaments and fantasy leagues commonly run player auctions using bloated Excel sheets shared over screen share or WhatsApp, which is slow, error-prone, and drains draft-day energy.
@@ -47,14 +58,14 @@ Yash Mishra works where product strategy meets hands-on software engineering. Be
 ## Portfolio Site Architecture
 This portfolio itself is a static React 19 + Vite 7 + TypeScript + Tailwind CSS v3 + Framer Motion + React Router v7 single-page application (SPA), using a centralized data layer (`code/src/data/portfolio.ts`), semantic static HTML fallback inside `index.html`, OpenGraph/Twitter cards, Schema.org `Person` JSON-LD, Web App Manifest with PNG icons, and spam-protected client-side contact form routing to `/thank-you`.
 
-## Skills
-- **Product Management:** Product Requirements Documents (PRDs), Roadmap Planning, Feature Prioritization (MoSCoW / RICE), A/B Testing & Experimentation, User Personas & Journey Mapping, Agile/Scrum Methodologies
-- **Engineering & Technical:** TypeScript, JavaScript, React 19, Vite, Tailwind CSS, Framer Motion, Firebase, AI Prompt Engineering, No-Code / Low-Code Development, Rapid Prototyping, Wireframing & UI/UX Design Tools
-- **Tools & Deployment:** Vercel, Cursor / Bolt / v0 (AI Coding Assistants), Figma, Webflow, Adalo, MS Excel, MS Word
-- **Leadership & Execution:** Strategic Thinking, Cross-Functional Team Leadership, B2B Sales & Negotiation, Public Speaking
+## How I Work (Discovery → PRD → Prototype → Measure & Iterate)
+- **01 Discovery:** In-person operator interviews, workflow/friction mapping, cost-of-inaction framing (GroVize: 30+ Kirana interviews; Compliance Shield GST audit).
+- **02 PRD:** Scoped PRDs with explicit non-goals, P0–P2 user stories, edge cases, and transparent RICE scoring (`Compliance Shield v2 PRD` & `RICE Prioritization Matrix` under `/artifacts`).
+- **03 Prototype:** Zero-setup sandboxes and live web MVPs using React, TypeScript, Figma, Vercel, Cloud Run, and AI-assisted building (Cursor / Bolt / v0).
+- **04 Measure & Iterate:** Honest separation of observed vs. simulated metrics, phased pilot exit gates, and structured post-mortems (GroVize archive; Squad X ~150 opening-day clicks).
 
 ## Education & Achievements
-- **B.Tech — Information Technology:** Ajay Kumar Garg Engineering College (AKGEC), Ghaziabad (CGPA 8.00/10)
+- **B.Tech — Information Technology:** Ajay Kumar Garg Engineering College (AKGEC), Ghaziabad
 - **Intermediate — Science (PCM):** Montfort Inter College, Lucknow (2024)
 - **Cricket:** Gold at KITE Inter-College Tournament (Raan'26); Player of the Tournament & Best Bowler at AKGEC Fit-India Tournament (2025); 3× Man of the Match (Inter-School, 2023); 100+ local tournaments played (2022–2024)
 - **Martial Arts:** State-level Taekwondo athlete representing Lucknow (Dan 1 belt)

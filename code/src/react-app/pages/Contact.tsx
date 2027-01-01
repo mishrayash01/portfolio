@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import Navigation from "@/react-app/components/Navigation";
 import PageMeta from "@/react-app/components/PageMeta";
-import { personalInfo } from "@/data/portfolio";
+import { SITE_CONSTANTS } from "@/data/siteConstants";
 
 const COOLDOWN_KEY = "contact_last_submit_ts";
 const COOLDOWN_MS = 30_000;
@@ -32,7 +32,7 @@ export default function ContactPage() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(personalInfo.email);
+      await navigator.clipboard.writeText(SITE_CONSTANTS.email);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -106,20 +106,20 @@ export default function ContactPage() {
   const contactDetails = [
     {
       label: "Email",
-      value: personalInfo.email,
-      href: `mailto:${personalInfo.email}`,
+      value: SITE_CONSTANTS.email,
+      href: `mailto:${SITE_CONSTANTS.email}`,
       icon: Mail,
       action: "copy" as const,
     },
     {
       label: "Phone",
-      value: personalInfo.phone,
-      href: `tel:${personalInfo.phone.replace(/\s+/g, "")}`,
+      value: SITE_CONSTANTS.phone,
+      href: SITE_CONSTANTS.phoneHref,
       icon: Phone,
     },
     {
       label: "Location",
-      value: personalInfo.location,
+      value: SITE_CONSTANTS.locationWorkMode,
       href: null,
       icon: MapPin,
     },
@@ -128,20 +128,20 @@ export default function ContactPage() {
   const socialLinks = [
     {
       label: "GitHub",
-      handle: "@mishrayash01",
-      href: "https://github.com/mishrayash01",
+      handle: SITE_CONSTANTS.githubHandle,
+      href: SITE_CONSTANTS.githubUrl,
       icon: Github,
     },
     {
       label: "LinkedIn",
-      handle: "yash-mishra",
-      href: "https://www.linkedin.com/in/yash-mishra-b90782332/",
+      handle: SITE_CONSTANTS.linkedinHandle,
+      href: SITE_CONSTANTS.linkedinUrl,
       icon: Linkedin,
     },
     {
       label: "Gmail",
-      handle: personalInfo.email,
-      href: `mailto:${personalInfo.email}`,
+      handle: SITE_CONSTANTS.email,
+      href: `mailto:${SITE_CONSTANTS.email}`,
       icon: Mail,
     },
   ];
@@ -298,7 +298,7 @@ export default function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Aarav Sharma"
-                  className="w-full h-11 px-3.5 rounded-lg border border-white/15 bg-[#070a0f]/80 text-sm text-[#f4f3ee] placeholder:text-[#71717a] focus:outline-none focus:border-[#e5a93b] transition-colors"
+                  className="w-full h-11 px-3.5 rounded-lg border border-white/15 bg-[#070a0f]/80 text-sm text-[#f4f3ee] placeholder:text-[#8b8b96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5a93b]/70 focus-visible:border-[#e5a93b] transition-colors"
                 />
               </div>
 
@@ -316,7 +316,7 @@ export default function ContactPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full h-11 px-3.5 rounded-lg border border-white/15 bg-[#070a0f]/80 text-sm text-[#f4f3ee] placeholder:text-[#71717a] focus:outline-none focus:border-[#e5a93b] transition-colors"
+                  className="w-full h-11 px-3.5 rounded-lg border border-white/15 bg-[#070a0f]/80 text-sm text-[#f4f3ee] placeholder:text-[#8b8b96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5a93b]/70 focus-visible:border-[#e5a93b] transition-colors"
                 />
               </div>
             </div>
@@ -335,7 +335,7 @@ export default function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell me about what you're building or what you'd like to discuss..."
-                className="w-full p-3.5 rounded-lg border border-white/15 bg-[#070a0f]/80 text-sm text-[#f4f3ee] placeholder:text-[#71717a] focus:outline-none focus:border-[#e5a93b] transition-colors resize-y min-h-[128px]"
+                className="w-full p-3.5 rounded-lg border border-white/15 bg-[#070a0f]/80 text-sm text-[#f4f3ee] placeholder:text-[#8b8b96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5a93b]/70 focus-visible:border-[#e5a93b] transition-colors resize-y min-h-[128px]"
               />
             </div>
 

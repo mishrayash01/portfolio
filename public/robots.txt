@@ -28,4 +28,10 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
 Sitemap: https://portfolio-navy-chi-383nn8ane7.vercel.app/sitemap.xml

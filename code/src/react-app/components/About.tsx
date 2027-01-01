@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
+import { SITE_CONSTANTS } from "@/data/siteConstants";
 
 const overview = [
-  { label: "Current build", value: "Squad X & GroVize" },
-  { label: "Focus", value: "Product strategy, web engineering & AI workflows" },
+  { label: "Focus", value: "0→1 B2B workflows, PRDs, prioritization & shipped MVPs" },
   { label: "Education", value: "B.Tech IT, AKGEC" },
-  { label: "Based in", value: "Delhi, India" },
+  { label: "Based in", value: SITE_CONSTANTS.locationWorkMode },
 ];
 
 const About = () => {
@@ -32,17 +32,17 @@ const About = () => {
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-8"
           >
-            <p className="font-display text-2xl md:text-[2.1rem] lg:text-[2.35rem] font-medium leading-[1.32] tracking-[-0.02em] text-[#f4f3ee] max-w-[34ch]">
-              As an Information Technology undergrad at AKGEC, I work where product strategy meets engineering.
+            <p className="font-display text-2xl md:text-[2.1rem] lg:text-[2.35rem] font-medium leading-[1.32] tracking-[-0.02em] text-[#f4f3ee] max-w-[36ch]">
+              B.Tech IT undergrad building software across messy B2B workflows and 0→1 products.
             </p>
-            <p className="mt-6 text-base md:text-lg leading-[1.7] text-[#a1a1aa] max-w-[60ch]">
-              Before writing code, I spend time understanding the people who will actually use the product. From interviewing Kirana store owners about inventory leakage to shipping full-stack MVPs with AI-assisted workflows, I build software focused on real adoption and measurable business outcomes.
+            <p className="mt-6 text-base md:text-lg leading-[1.7] text-[#a1a1aa] max-w-[62ch]">
+              I treat building software as a product-learning loop, not a coding checklist. I start with operator discovery (30+ in-person merchant interviews), define tight scope with PRDs and explicit non-goals, prototype working flows fast enough to reveal real behavior, and document failed bets honestly as post-mortems.
             </p>
           </motion.div>
         </div>
 
         {/* Clean editorial summary row */}
-        <div className="mt-16 md:mt-24 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+        <div className="mt-16 md:mt-24 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-10">
           {overview.map((item) => (
             <div key={item.label} className="space-y-1.5">
               <p className="text-xs font-medium tracking-[0.02em] text-[#a1a1aa]">

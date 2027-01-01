@@ -43,8 +43,9 @@
     "knip": "^5.51.0"
   },
   "scripts": {
-    "build": "vite build",
-    "check": "tsc -p tsconfig.app.json --noEmit && vite build",
+    "audit:links": "node scripts/audit-links.mjs",
+    "build": "vite build && node scripts/prerender.mjs",
+    "check": "tsc -p tsconfig.app.json --noEmit && vite build && node scripts/prerender.mjs",
     "dev": "vite --host 0.0.0.0 --port 3000",
     "knip": "knip",
     "lint": "eslint ."

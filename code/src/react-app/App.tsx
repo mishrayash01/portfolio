@@ -3,6 +3,10 @@ import { MotionConfig } from "framer-motion";
 import HomePage from "@/react-app/pages/Home";
 import ExperiencePage from "@/react-app/pages/Experience";
 import ProjectsPage from "@/react-app/pages/Projects";
+import ArtifactsPage from "@/react-app/pages/Artifacts";
+import ArtifactDetailPage from "@/react-app/pages/ArtifactDetailPage";
+import ComplianceShieldCaseStudy from "@/react-app/pages/ComplianceShieldCaseStudy";
+import ProjectCaseStudyPage from "@/react-app/pages/ProjectCaseStudyPage";
 import ContactPage from "@/react-app/pages/Contact";
 import ThankYouPage from "@/react-app/pages/ThankYou";
 import PrivacyPage from "@/react-app/pages/Privacy";
@@ -19,6 +23,13 @@ function AppShell() {
         <Route path="/" element={<HomePage />} />
         <Route path="/experience" element={<ExperiencePage />} />
         <Route path="/projects" element={<ProjectsPage />} />
+        <Route
+          path="/projects/compliance-shield"
+          element={<ComplianceShieldCaseStudy />}
+        />
+        <Route path="/projects/:slug" element={<ProjectCaseStudyPage />} />
+        <Route path="/artifacts" element={<ArtifactsPage />} />
+        <Route path="/artifacts/:slug" element={<ArtifactDetailPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/thank-you" element={<ThankYouPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />

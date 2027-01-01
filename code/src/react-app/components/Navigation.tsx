@@ -7,6 +7,7 @@ const navItems = [
   { name: "Home", path: "/" },
   { name: "Journey", path: "/experience" },
   { name: "Projects", path: "/projects" },
+  { name: "Artifacts", path: "/artifacts" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -28,7 +29,7 @@ export default function Navigation() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+      className={`print:hidden fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         scrolled || mobileOpen
           ? "bg-[#070a0f]/90 backdrop-blur-md border-b border-white/10"
           : "bg-gradient-to-b from-[#070a0f]/75 to-transparent border-b border-transparent"

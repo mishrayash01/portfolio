@@ -1,12 +1,15 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Database, Sparkles } from "lucide-react";
 import Navigation from "@/react-app/components/Navigation";
 import PageMeta from "@/react-app/components/PageMeta";
-import { projects, skills } from "@/data/portfolio";
-
-type ProjectItem = (typeof projects)[number];
+import ComplianceShieldVideo from "@/react-app/components/ComplianceShieldVideo";
+import SquadXVideo from "@/react-app/components/SquadXVideo";
+import { CaseStudyCardAccordion } from "@/react-app/components/CaseStudySections";
+import SampleDataDemoModal from "@/react-app/components/SampleDataDemoModal";
+import HowIWorkStrip from "@/react-app/components/HowIWorkStrip";
+import { projects, type ProjectEntry } from "@/data/portfolio";
 
 const BACKGROUND_VIDEO_URL =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4";
@@ -17,24 +20,21 @@ function getUrl(url: string) {
   return `https://${url}`;
 }
 
-function getCategory(title: string) {
-  if (title === "Squad X") return "Real-Time Web App · Launch";
-  if (title === "GroVize Merchant") return "B2B SaaS · Inventory & Billing";
-  if (title.startsWith("GroVize Mart")) return "B2C Marketplace · Mobile-First";
-  return "Web · Brand & Lead Generation";
-}
-
 function ProjectCard({
   project,
   index,
   featured = false,
+  onOpenSampleDemo,
 }: {
-  project: ProjectItem;
+  project: ProjectEntry;
   index: number;
   featured?: boolean;
+  onOpenSampleDemo?: () => void;
 }) {
   const projectUrl = getUrl(project.url);
   const idx = String(index + 1).padStart(2, "0");
+  const isComplianceShield = project.slug === "compliance-shield";
+  const isSquadX = project.slug === "squad-x";
 
   return (
     <motion.article
@@ -49,13 +49,13 @@ function ProjectCard({
       whileHover={{ y: -4 }}
       className={`group flex flex-col h-full rounded-xl border backdrop-blur-md p-6 sm:p-8 transition-all duration-200 ${
         featured
-          ? "md:col-span-2 lg:col-span-3 bg-[#10141e]/80 border-[#e5a93b]/40 hover:border-[#e5a93b]/75 shadow-[0_0_36px_-14px_rgba(229,169,59,0.28)]"
+          ? "md:col-span-2 lg:col-span-2 bg-[#10141e]/85 border-[#e5a93b]/45 hover:border-[#e5a93b]/80 shadow-[0_0_40px_-14px_rgba(229,169,59,0.28)]"
           : "bg-[#0d121b]/75 border-white/10 hover:border-[#38bdf8]/45 hover:bg-[#101724]/85 hover:shadow-[0_0_28px_-14px_rgba(56,189,248,0.28)]"
       }`}
     >
       {/* Quiet unboxed metadata header */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs mb-5">
-        <div className="flex items-center gap-2 text-[#a1a1aa]">
+        <div className="flex flex-wrap items-center gap-2.5 text-[#a1a1aa]">
           <span
             className={`font-mono-index ${
               featured ? "text-[#e5a93b]" : "text-[#38bdf8]"
@@ -63,13 +63,19 @@ function ProjectCard({
           >
             {idx}
           </span>
+          {project.badge && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-[#e5a93b]/45 bg-[#e5a93b]/10 font-mono-index text-[10px] uppercase tracking-[0.06em] text-[#e5a93b]">
+              <Sparkles size={10} aria-hidden="true" />
+              {project.badge}
+            </span>
+          )}
           <span aria-hidden="true">·</span>
-          <span>{getCategory(project.title)}</span>
+          <span>{project.category}</span>
         </div>
 
-        {featured && (
-          <span className="font-mono-index text-[#f4f3ee]/90">
-            ~150 clicks on opening day
+        {project.highlight && (
+          <span className="font-mono-index text-[#f4f3ee]/85">
+            {project.highlight}
           </span>
         )}
       </div>
@@ -77,54 +83,111 @@ function ProjectCard({
       <div
         className={`flex-1 ${
           featured
-            ? "grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
+            ? "grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start"
             : "flex flex-col"
         }`}
       >
-        <div className={featured ? "lg:col-span-5" : ""}>
-          <h2
-            className={`font-display font-semibold tracking-[-0.02em] leading-[1.15] text-[#f4f3ee] ${
-              featured ? "text-3xl sm:text-4xl" : "text-2xl"
+        <div className={featured ? "lg:col-span-6 space-y-4" : ""}>
+          <div>
+            <a
+              href={projectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 group/title"
+            >
+              <h2
+                className={`font-display font-semibold tracking-[-0.02em] leading-[1.15] text-[#f4f3ee] group-hover/title:text-[#e5a93b] transition-colors ${
+                  featured ? "text-3xl sm:text-4xl" : "text-2xl"
+                }`}
+              >
+                {project.title}
+              </h2>
+              <ArrowUpRight
+                size={featured ? 22 : 17}
+                aria-hidden="true"
+                className="text-[#a1a1aa] group-hover/title:text-[#e5a93b] transition-transform duration-150 group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 shrink-0"
+              />
+            </a>
+            <p className="mt-2.5 text-xs sm:text-sm text-[#a1a1aa] leading-[1.55]">
+              {project.stack}
+            </p>
+          </div>
+
+          <div
+            className={`space-y-3 text-sm sm:text-[15px] leading-[1.68] text-[#d4d4d8]/85 ${
+              featured ? "" : "mt-5 flex-1"
             }`}
           >
-            {project.title}
-          </h2>
-          <p className="mt-2.5 text-xs sm:text-sm text-[#a1a1aa] leading-[1.55]">
-            {project.stack}
-          </p>
+            {project.description.map((desc, i) => (
+              <p key={i}>{desc}</p>
+            ))}
+          </div>
+
+          {!featured && isSquadX && (
+            <div className="mt-5">
+              <SquadXVideo compact autoPlay />
+            </div>
+          )}
+
+          <CaseStudyCardAccordion
+            caseStudy={project.caseStudy}
+            caseStudyPath={project.caseStudyPath}
+            title={project.title}
+            userFlow={project.userFlow}
+            architecture={project.architecture}
+          />
         </div>
 
-        <div
-          className={`space-y-3 text-sm sm:text-[15px] leading-[1.68] text-[#d4d4d8]/85 ${
-            featured ? "lg:col-span-7" : "mt-5 flex-1"
-          }`}
-        >
-          {project.description.map((desc, i) => (
-            <p key={i}>{desc}</p>
-          ))}
-        </div>
+        {featured && isComplianceShield && (
+          <div className="lg:col-span-6">
+            <ComplianceShieldVideo compact autoPlay />
+          </div>
+        )}
       </div>
 
-      <div className="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
-        <a
-          href={projectUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-flex items-center gap-2 text-sm font-medium transition-colors duration-150 ${
-            featured
-              ? "text-[#f4f3ee] hover:text-[#e5a93b]"
-              : "text-[#f4f3ee] hover:text-[#38bdf8]"
-          }`}
-        >
-          <span>Visit live site</span>
-          <ArrowUpRight
-            size={16}
-            aria-hidden="true"
-            className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </a>
+      <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={projectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-2 text-sm font-semibold transition-colors duration-150 ${
+              featured
+                ? "text-[#f4f3ee] hover:text-[#e5a93b]"
+                : "text-[#f4f3ee] hover:text-[#38bdf8]"
+            }`}
+          >
+            <span>Visit live site</span>
+            <ArrowUpRight
+              size={16}
+              aria-hidden="true"
+              className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </a>
 
-        <span className="text-xs text-[#a1a1aa] truncate max-w-[180px] sm:max-w-[260px]">
+          {project.caseStudyPath && (
+            <Link
+              to={project.caseStudyPath}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#38bdf8] hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
+            >
+              <span>Read Case Study</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          )}
+
+          {isComplianceShield && onOpenSampleDemo && (
+            <button
+              type="button"
+              onClick={onOpenSampleDemo}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#e5a93b] border border-[#e5a93b]/40 bg-[#e5a93b]/10 hover:bg-[#e5a93b] hover:text-[#09090b] transition-colors whitespace-nowrap"
+            >
+              <Database size={13} aria-hidden="true" />
+              <span>Load Sample GST Data</span>
+            </button>
+          )}
+        </div>
+
+        <span className="text-xs text-[#a1a1aa] truncate max-w-[200px] sm:max-w-[260px]">
           {projectUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
         </span>
       </div>
@@ -132,35 +195,10 @@ function ProjectCard({
   );
 }
 
-const skillGroups = [
-  {
-    index: "01",
-    title: "Product Management",
-    accent: "text-[#e5a93b]",
-    items: skills.productManagement,
-  },
-  {
-    index: "02",
-    title: "Technical Stack",
-    accent: "text-[#38bdf8]",
-    items: skills.technicalStack,
-  },
-  {
-    index: "03",
-    title: "Tools",
-    accent: "text-[#e5a93b]",
-    items: skills.tools,
-  },
-  {
-    index: "04",
-    title: "Leadership & Execution",
-    accent: "text-[#38bdf8]",
-    items: skills.softSkills,
-  },
-];
 
 export default function ProjectsPage() {
   const bgVideoRef = useRef<HTMLVideoElement>(null);
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
 
   useEffect(() => {
     const video = bgVideoRef.current;
@@ -200,8 +238,8 @@ export default function ProjectsPage() {
   return (
     <div className="relative min-h-screen bg-[#070a0f] text-[#f4f3ee] overflow-x-hidden">
       <PageMeta
-        title="Projects — Squad X, GroVize & Skills | Yash Mishra"
-        description="Explore shipped projects by Yash Mishra including Squad X and the GroVize ecosystem, plus product management and engineering capabilities."
+        title="Projects — Compliance Shield, Squad X & GroVize | Yash Mishra"
+        description="Explore shipped projects by Yash Mishra including Compliance Shield (GST reconciliation & ITC protection), Squad X, and the GroVize ecosystem."
       />
       {/* Preserved background video animation with measured contrast scrims */}
       <div
@@ -240,14 +278,14 @@ export default function ProjectsPage() {
             Products shipped and systems in motion.
           </h1>
           <p className="mt-6 text-base md:text-lg leading-[1.68] text-[#d4d4d8]/85 max-w-[54ch]">
-            From real-time sports draft rooms to hyperlocal retail tools — built from user conversations through live deployment.
+            From B2B GST reconciliation and real-time sports draft rooms to hyperlocal retail tools — built from user conversations through live deployment.
           </p>
         </motion.div>
 
-        {/* Project Grid — Squad X featured full-width, GroVize builds balanced below */}
+        {/* Project Grid — Compliance Shield featured full-width, others balanced 2x2 below */}
         <section
           aria-label="Project list"
-          className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7 items-stretch"
+          className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7 items-stretch"
         >
           {projects.map((project, index) => (
             <ProjectCard
@@ -255,64 +293,21 @@ export default function ProjectsPage() {
               project={project}
               index={index}
               featured={index === 0}
+              onOpenSampleDemo={() => setDemoModalOpen(true)}
             />
           ))}
         </section>
 
-        {/* Skills & Expertise — clean hairline editorial matrix (zero pill clutter) */}
-        <section
-          aria-labelledby="skills-heading"
-          className="mt-24 md:mt-32 pt-16 border-t border-white/10"
-        >
-          <div className="max-w-xl mb-12 md:mb-14">
-            <p className="text-sm font-medium text-[#a1a1aa] mb-3">
-              Capabilities
-            </p>
-            <h2
-              id="skills-heading"
-              className="font-display text-3xl md:text-4xl font-semibold tracking-[-0.025em] leading-[1.12] text-[#f4f3ee]"
-            >
-              Skills &amp; toolkit
-            </h2>
-          </div>
+        <SampleDataDemoModal
+          isOpen={demoModalOpen}
+          onClose={() => setDemoModalOpen(false)}
+          autoLoad={false}
+        />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
-            {skillGroups.map((group, idx) => (
-              <motion.div
-                key={group.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.05,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="pt-6 border-t border-white/10"
-              >
-                <div className="flex items-center gap-3 mb-5">
-                  <span className={`font-mono-index text-xs ${group.accent}`}>
-                    {group.index}
-                  </span>
-                  <h3 className="font-display text-xl font-medium tracking-[-0.015em] text-[#f4f3ee]">
-                    {group.title}
-                  </h3>
-                </div>
-
-                <ul className="space-y-2.5 text-sm sm:text-[15px] leading-[1.6] text-[#d4d4d8]/85">
-                  {group.items.map((skill) => (
-                    <li
-                      key={skill}
-                      className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-2.5 last:border-b-0 last:pb-0 transition-colors hover:text-[#f4f3ee]"
-                    >
-                      <span>{skill}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        {/* How I Work — Discovery → PRD → Prototype → Measure & Iterate (replaces generic skills list) */}
+        <div className="mt-24 md:mt-32 pt-16 border-t border-white/10">
+          <HowIWorkStrip />
+        </div>
 
         {/* Quiet closing link band */}
         <div className="mt-20 md:mt-24 pt-10 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">

@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Navigation from "@/react-app/components/Navigation";
 import PageMeta from "@/react-app/components/PageMeta";
+import SquadXVideo from "@/react-app/components/SquadXVideo";
 
 interface ImpactBullet {
   label: string;
@@ -63,7 +64,7 @@ const EXPERIENCES: ExperienceEntry[] = [
     index: "02",
     phase: "Phase 1",
     role: "Solo Founder (Bootstrapped)",
-    company: "GroVize (In Development)",
+    company: "GroVize (Post-Mortem Archive)",
     focus: "Market Research & Problem Discovery",
     impact:
       "Identified inventory and billing inefficiencies in India's neighborhood retail market. Interviewed local Kirana store owners face-to-face to validate the core problem before writing code.",
@@ -110,7 +111,7 @@ const EXPERIENCES: ExperienceEntry[] = [
     company: "GroVize Ecosystem",
     focus: "Product Strategy & Go-To-Market",
     impact:
-      "Shaped the dual-platform SaaS and marketplace model for local retail on a bootstrapped budget. Currently in pre-launch, executing a focused Delhi NCR pilot strategy targeting high-rise residential communities.",
+      "Shaped the dual-platform SaaS and marketplace model for local retail on a bootstrapped budget. GroVize did not achieve sustainable counter-level retention and is preserved as an honest post-mortem on switching costs and two-sided cold starts.",
     stack: ["Product Strategy", "B2B Sales", "GTM Execution", "Resource Planning"],
   },
   {
@@ -238,27 +239,44 @@ function TimelineItem({
             )}
           </div>
 
+          {exp.id === 1 && (
+            <div className="mt-6">
+              <SquadXVideo compact autoPlay />
+            </div>
+          )}
+
           {/* Unboxed stack metadata + optional live link */}
           <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-xs leading-[1.6] text-[#a1a1aa]">
               {exp.stack.join("  ·  ")}
             </p>
 
-            {exp.link && (
-              <a
-                href={exp.link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#f4f3ee] hover:text-[#e5a93b] transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>{exp.link.label}</span>
-                <ArrowUpRight
-                  size={14}
-                  aria-hidden="true"
-                  className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-            )}
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              {exp.id === 1 && (
+                <Link
+                  to="/projects/squad-x"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#38bdf8] hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
+                >
+                  <span>Case Study</span>
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              )}
+              {exp.link && (
+                <a
+                  href={exp.link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#f4f3ee] hover:text-[#e5a93b] transition-colors whitespace-nowrap"
+                >
+                  <span>{exp.link.label}</span>
+                  <ArrowUpRight
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>

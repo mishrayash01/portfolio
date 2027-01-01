@@ -1,11 +1,12 @@
 import { Link, useLocation } from "react-router";
 import { motion } from "framer-motion";
-import { personalInfo } from "@/data/portfolio";
+import { SITE_CONSTANTS } from "@/data/siteConstants";
 
 const links = [
   { name: "Home", path: "/" },
   { name: "Journey", path: "/experience" },
   { name: "Projects", path: "/projects" },
+  { name: "Artifacts", path: "/artifacts" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -13,7 +14,7 @@ export default function BottomNav() {
   const { pathname } = useLocation();
 
   return (
-    <footer className="relative z-10 w-full mt-auto bg-[#070a0f]/85 backdrop-blur-md border-t border-white/10">
+    <footer className="print:hidden relative z-10 w-full mt-auto bg-[#070a0f]/85 backdrop-blur-md border-t border-white/10">
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-7 gap-y-3">
           {links.map((link) => {
@@ -47,7 +48,7 @@ export default function BottomNav() {
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#a1a1aa]">
           <a
-            href="https://github.com/mishrayash01"
+            href={SITE_CONSTANTS.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
@@ -55,7 +56,7 @@ export default function BottomNav() {
             GitHub
           </a>
           <a
-            href="https://www.linkedin.com/in/yash-mishra-b90782332/"
+            href={SITE_CONSTANTS.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
@@ -63,7 +64,7 @@ export default function BottomNav() {
             LinkedIn
           </a>
           <a
-            href={`mailto:${personalInfo.email}`}
+            href={`mailto:${SITE_CONSTANTS.email}`}
             className="hover:text-[#f4f3ee] transition-colors whitespace-nowrap"
           >
             Email
@@ -78,7 +79,7 @@ export default function BottomNav() {
             ·
           </span>
           <span className="text-xs text-[#a1a1aa]/80 whitespace-nowrap">
-            © {new Date().getFullYear()} Yash Mishra
+            © {new Date().getFullYear()} {SITE_CONSTANTS.name}
           </span>
         </div>
       </div>

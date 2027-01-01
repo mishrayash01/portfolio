@@ -19,6 +19,54 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://portfolio-navy-chi-383nn8ane7.vercel.app/projects/compliance-shield</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-navy-chi-383nn8ane7.vercel.app/projects/squad-x</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-navy-chi-383nn8ane7.vercel.app/projects/grovize-merchant</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-navy-chi-383nn8ane7.vercel.app/projects/grovize-mart</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-navy-chi-383nn8ane7.vercel.app/projects/grovize-website</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-navy-chi-383nn8ane7.vercel.app/artifacts</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-navy-chi-383nn8ane7.vercel.app/artifacts/compliance-shield-v2-prd</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-navy-chi-383nn8ane7.vercel.app/artifacts/rice-prioritization-teardown</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://portfolio-navy-chi-383nn8ane7.vercel.app/contact</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>

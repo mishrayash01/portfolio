@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import heroVideoSrc from "@/assets/hero-video.mp4";
 import heroPosterSrc from "@/assets/hero-poster.jpg";
+import { SITE_CONSTANTS } from "@/data/siteConstants";
 
 const Hero = () => {
   const [isMuted, setIsMuted] = useState(true);
@@ -179,28 +180,25 @@ const Hero = () => {
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl"
           >
-            <h1 className="font-display font-semibold tracking-[-0.03em] text-[#f4f3ee] leading-[1.02] text-[clamp(2.75rem,6.5vw,5.25rem)]">
-              Yash Mishra
+            <h1 className="font-display font-semibold tracking-[-0.03em] text-[#f4f3ee] leading-[1.03] text-[clamp(2.5rem,5.8vw,4.75rem)]">
+              {SITE_CONSTANTS.name}
             </h1>
 
-            <p className="mt-5 text-base md:text-lg leading-[1.65] text-[#d4d4d8] max-w-[54ch]">
-              Building 0-to-1 software products across hyperlocal retail, AI workflows, and modern web engineering — grounded in real user discovery.
+            <p className="mt-3 font-display text-xl sm:text-2xl md:text-[1.7rem] font-medium tracking-[-0.02em] leading-[1.28] text-[#f4f3ee]/95 max-w-[34ch]">
+              {SITE_CONSTANTS.title} — Turning messy B2B workflows into shipped 0→1 products.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <p className="mt-4 text-sm md:text-base leading-[1.68] text-[#d4d4d8]/90 max-w-[54ch]">
+              Operator interviews, PRDs with explicit non-goals, RICE trade-offs, and live prototypes across GST reconciliation, real-time auctions, and hyperlocal retail.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-[#09090b] bg-[#f4f3ee] hover:bg-[#e5a93b] transition-colors duration-150 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2.5 min-h-[46px] px-6 py-3 text-sm font-semibold text-[#09090b] bg-[#f4f3ee] hover:bg-[#e5a93b] transition-colors duration-150 whitespace-nowrap shrink-0"
               >
-                <span>View Selected Work</span>
+                <span>Read Case Studies</span>
                 <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-
-              <Link
-                to="/experience"
-                className="inline-flex items-center gap-1.5 py-2 text-sm font-medium text-[#f4f3ee] hover:text-[#e5a93b] transition-colors duration-150 border-b border-white/30 hover:border-[#e5a93b] whitespace-nowrap shrink-0"
-              >
-                <span>Read the Journey</span>
               </Link>
             </div>
           </motion.div>
