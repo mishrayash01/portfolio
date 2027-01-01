@@ -9,7 +9,7 @@
 - **Contact:** https://portfolio-navy-chi-383nn8ane7.vercel.app/contact
 - **Privacy Policy:** https://portfolio-navy-chi-383nn8ane7.vercel.app/privacy
 - **Sitemap:** https://portfolio-navy-chi-383nn8ane7.vercel.app/sitemap.xml
-- **Alternate Mirror:** https://portfolio-9221.ai.studio/
+- **Alternate Mirror:** https://yashmishra.cloud.run/
 
 ## About
 Yash Mishra works where product strategy meets hands-on software engineering. Before writing code, he prioritizes direct user discovery — mapping workflows, validating pain points with real people, and shipping working MVPs quickly to test the riskiest assumptions. He is open to Product Management, Associate Product Manager (APM), Founder's Office, and product-minded frontend roles.
