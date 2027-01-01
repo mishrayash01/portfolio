@@ -1,0 +1,67 @@
+# Yash Mishra — Portfolio
+
+> Founder, Product Engineer, and Information Technology undergraduate based in Delhi, India (studying at AKGEC, Ghaziabad; originally from Montfort Inter College, Lucknow). Builds 0-to-1 software products at the intersection of product strategy, rapid web engineering, and AI-assisted development.
+
+## Canonical Site & Pages
+- **Portfolio (Vercel):** https://portfolio-navy-chi-383nn8ane7.vercel.app/
+- **Journey / Experience:** https://portfolio-navy-chi-383nn8ane7.vercel.app/experience
+- **Projects & Skills:** https://portfolio-navy-chi-383nn8ane7.vercel.app/projects
+- **Contact:** https://portfolio-navy-chi-383nn8ane7.vercel.app/contact
+- **Privacy Policy:** https://portfolio-navy-chi-383nn8ane7.vercel.app/privacy
+- **Sitemap:** https://portfolio-navy-chi-383nn8ane7.vercel.app/sitemap.xml
+- **Alternate Mirror:** https://portfolio-9221.ai.studio/
+
+## About
+Yash Mishra works where product strategy meets hands-on software engineering. Before writing code, he prioritizes direct user discovery — mapping workflows, validating pain points with real people, and shipping working MVPs quickly to test the riskiest assumptions. He is open to Product Management, Associate Product Manager (APM), Founder's Office, and product-minded frontend roles.
+
+## Projects
+
+### Squad X — Real-Time Sports Auction Platform
+- **Problem:** Local sports tournaments and fantasy leagues commonly run player auctions using bloated Excel sheets shared over screen share or WhatsApp, which is slow, error-prone, and drains draft-day energy.
+- **Solution & Tech Stack:** Modernized live player auctions with a code-based room model (only the host creates an account so bidders join frictionlessly without signup) and a synchronized 1–2–3 countdown bidding engine engineered to handle concurrent bids without race conditions or device-clock drift. Built with real-time state synchronization, UX-focused room workflows, and deployed on Vercel.
+- **Metrics / Impact:** ~150 clicks on opening day.
+- **Live Demo:** https://squadx-alpha.vercel.app
+- **GitHub:** https://github.com/mishrayash01
+
+### GroVize Merchant — B2B Inventory & Billing MVP (Post-Mortem Case Study)
+- **Problem:** Neighborhood Kirana store owners in India face severe inventory leakage and slow manual billing processes.
+- **Solution & Tech Stack:** Architected a desktop-web operational hub enabling shopkeepers to manage inventory and run digital billing. Built using TypeScript, JavaScript, React, low-code tooling, AI logic integration, and deployed on Vercel.
+- **Metrics / Impact:** Validated problem discovery with 30+ in-person interviews with shopkeepers and cafe owners; delivered a complete billing workflow in the first beta iteration. Treated as a structured post-mortem on merchant adoption barriers, distribution reality, and unit economics.
+- **Live Demo:** https://gro-vize-frontend.vercel.app/
+- **GitHub:** https://github.com/mishrayash01
+
+### GroVize Mart — Hyperlocal Marketplace Prototype
+- **Problem:** Local consumers needed a faster, mobile-first way to discover and order directly from nearby neighborhood retailers.
+- **Solution & Tech Stack:** Designed and deployed a customer-facing hyperlocal ordering interface focused on responsive, seamless omnichannel flows. Built with TypeScript, React 19, Framer Motion, Firebase, Figma UI architecture, and deployed on Vercel.
+- **Metrics / Impact:** Part of the dual-platform B2B/B2C GroVize experiment (200+ local retailers, cafe owners, and early users reached across discovery).
+- **Live Demo:** https://gro-vize-mart.vercel.app/
+- **GitHub:** https://github.com/mishrayash01
+
+### GroVize — Official Website
+- **Problem:** Needed a clear narrative hub to communicate the GroVize product vision to investors, incubators, and early beta testers.
+- **Solution & Tech Stack:** Built a high-conversion landing page and lead-generation site using React (Vite), TypeScript, Tailwind CSS, and no-code CMS / Webflow tooling.
+- **Metrics / Impact:** Supported investor outreach, market-sizing narratives, and early beta validation during the GroVize experiment.
+- **Live Demo:** https://grovize.in/
+- **GitHub:** https://github.com/mishrayash01
+
+## Portfolio Site Architecture
+This portfolio itself is a static React 19 + Vite 7 + TypeScript + Tailwind CSS v3 + Framer Motion + React Router v7 single-page application (SPA), using a centralized data layer (`code/src/data/portfolio.ts`), semantic static HTML fallback inside `index.html`, OpenGraph/Twitter cards, Schema.org `Person` JSON-LD, Web App Manifest with PNG icons, and spam-protected client-side contact form routing to `/thank-you`.
+
+## Skills
+- **Product Management:** Product Requirements Documents (PRDs), Roadmap Planning, Feature Prioritization (MoSCoW / RICE), A/B Testing & Experimentation, User Personas & Journey Mapping, Agile/Scrum Methodologies
+- **Engineering & Technical:** TypeScript, JavaScript, React 19, Vite, Tailwind CSS, Framer Motion, Firebase, AI Prompt Engineering, No-Code / Low-Code Development, Rapid Prototyping, Wireframing & UI/UX Design Tools
+- **Tools & Deployment:** Vercel, Cursor / Bolt / v0 (AI Coding Assistants), Figma, Webflow, Adalo, MS Excel, MS Word
+- **Leadership & Execution:** Strategic Thinking, Cross-Functional Team Leadership, B2B Sales & Negotiation, Public Speaking
+
+## Education & Achievements
+- **B.Tech — Information Technology:** Ajay Kumar Garg Engineering College (AKGEC), Ghaziabad (CGPA 8.00/10)
+- **Intermediate — Science (PCM):** Montfort Inter College, Lucknow (2024)
+- **Cricket:** Gold at KITE Inter-College Tournament (Raan'26); Player of the Tournament & Best Bowler at AKGEC Fit-India Tournament (2025); 3× Man of the Match (Inter-School, 2023); 100+ local tournaments played (2022–2024)
+- **Martial Arts:** State-level Taekwondo athlete representing Lucknow (Dan 1 belt)
+
+## Contact
+- **Location:** Delhi, India
+- **Email:** yashmishra1102005@gmail.com
+- **Phone:** +91 8840222181
+- **GitHub:** https://github.com/mishrayash01
+- **LinkedIn:** https://www.linkedin.com/in/yash-mishra-b90782332/

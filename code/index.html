@@ -6,7 +6,7 @@
     <meta name="author" content="Yash Mishra" />
     <meta
       name="description"
-      content="Portfolio of Yash Mishra — building 0-to-1 software products including Squad X and GroVize. Explore shipped projects, journey, and contact details."
+      content="Portfolio of Yash Mishra — building 0-to-1 software products including Squad X and GroVize. Explore shipped projects, journey, skills, and contact details."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#09090b" />
@@ -19,18 +19,19 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="canonical" href="https://portfolio-9221.ai.studio/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly portfolio summary" />
+    <link rel="canonical" href="https://portfolio-navy-chi-383nn8ane7.vercel.app/" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yash Mishra" />
-    <meta property="og:url" content="https://portfolio-9221.ai.studio/" />
+    <meta property="og:url" content="https://portfolio-navy-chi-383nn8ane7.vercel.app/" />
     <meta property="og:title" content="Yash Mishra — Founder &amp; Product Engineer" />
     <meta
       property="og:description"
-      content="Portfolio of Yash Mishra — building 0-to-1 software products including Squad X and GroVize. Explore shipped projects, journey, and contact details."
+      content="Portfolio of Yash Mishra — building 0-to-1 software products including Squad X and GroVize. Explore shipped projects, journey, skills, and contact details."
     />
-    <meta property="og:image" content="https://portfolio-9221.ai.studio/og-preview.jpg" />
+    <meta property="og:image" content="https://portfolio-navy-chi-383nn8ane7.vercel.app/og-preview.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="720" />
     <meta
@@ -43,9 +44,9 @@
     <meta name="twitter:title" content="Yash Mishra — Founder &amp; Product Engineer" />
     <meta
       name="twitter:description"
-      content="Portfolio of Yash Mishra — building 0-to-1 software products including Squad X and GroVize. Explore shipped projects, journey, and contact details."
+      content="Portfolio of Yash Mishra — building 0-to-1 software products including Squad X and GroVize. Explore shipped projects, journey, skills, and contact details."
     />
-    <meta name="twitter:image" content="https://portfolio-9221.ai.studio/og-preview.jpg" />
+    <meta name="twitter:image" content="https://portfolio-navy-chi-383nn8ane7.vercel.app/og-preview.jpg" />
     <meta
       name="twitter:image:alt"
       content="Yash Mishra portfolio preview — dark obsidian background with subtle warm amber and cyan architectural light curves"
@@ -57,16 +58,50 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Yash Mishra",
-        "url": "https://portfolio-9221.ai.studio/",
+        "jobTitle": "Founder & Product Engineer",
+        "description": "Information Technology undergraduate building 0-to-1 software products across product strategy, rapid web engineering, and AI-assisted development.",
+        "url": "https://portfolio-navy-chi-383nn8ane7.vercel.app/",
+        "mainEntityOfPage": "https://portfolio-navy-chi-383nn8ane7.vercel.app/",
         "email": "mailto:yashmishra1102005@gmail.com",
+        "telephone": "+91-8840222181",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Delhi",
           "addressCountry": "IN"
         },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Ajay Kumar Garg Engineering College (AKGEC), Ghaziabad"
+          },
+          {
+            "@type": "HighSchool",
+            "name": "Montfort Inter College, Lucknow"
+          }
+        ],
+        "knowsAbout": [
+          "Product Management",
+          "Product Requirements Documents (PRDs)",
+          "Roadmap Planning",
+          "Feature Prioritization (MoSCoW / RICE)",
+          "User Research & Journey Mapping",
+          "TypeScript",
+          "JavaScript",
+          "React 19",
+          "Vite",
+          "Tailwind CSS",
+          "Framer Motion",
+          "Firebase",
+          "AI Prompt Engineering",
+          "Rapid Prototyping",
+          "No-Code / Low-Code Development",
+          "Go-To-Market Strategy"
+        ],
         "sameAs": [
           "https://github.com/mishrayash01",
-          "https://www.linkedin.com/in/yash-mishra-b90782332/"
+          "https://www.linkedin.com/in/yash-mishra-b90782332/",
+          "https://squadx-alpha.vercel.app",
+          "https://grovize.in/"
         ]
       }
     </script>
@@ -81,12 +116,142 @@
     <style>
       body {
         background-color: #09090b;
+        color: #f4f3ee;
+        font-family: 'Manrope', system-ui, sans-serif;
         margin: 0;
+      }
+      .static-shell {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+        line-height: 1.65;
+      }
+      .static-shell a {
+        color: #e5a93b;
+      }
+      .static-shell h1,
+      .static-shell h2,
+      .static-shell h3 {
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+        color: #f4f3ee;
+      }
+      .static-shell p,
+      .static-shell li {
+        color: #d4d4d8;
       }
     </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Semantic static HTML content for non-JS search crawlers and AI agents; replaced cleanly when React mounts -->
+      <div class="static-shell">
+        <header>
+          <p><strong>Yash Mishra</strong></p>
+          <nav aria-label="Primary">
+            <a href="/">Home</a> |
+            <a href="/experience">Journey</a> |
+            <a href="/projects">Projects</a> |
+            <a href="/contact">Contact</a> |
+            <a href="/privacy">Privacy</a> |
+            <a href="/llms.txt">llms.txt</a>
+          </nav>
+        </header>
+
+        <main>
+          <section>
+            <h1>Yash Mishra — Founder &amp; Product Engineer</h1>
+            <p>
+              Building 0-to-1 software products across hyperlocal retail, AI workflows, and modern web engineering — grounded in real user discovery. Based in Delhi, India.
+            </p>
+          </section>
+
+          <section>
+            <h2>About</h2>
+            <p>
+              As an Information Technology undergraduate at AKGEC, Ghaziabad, Yash Mishra works where product strategy meets engineering. Before writing code, he prioritizes direct user discovery — mapping workflows, validating pain points with real people, and shipping working MVPs quickly.
+            </p>
+            <ul>
+              <li>Current focus: Product strategy, web engineering, and AI-assisted workflows</li>
+              <li>Education: B.Tech Information Technology, AKGEC (CGPA 8.00/10); Intermediate (PCM), Montfort Inter College, Lucknow</li>
+              <li>Based in: Delhi, India</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Projects</h2>
+
+            <article>
+              <h3>Squad X — Real-Time Sports Auction Platform</h3>
+              <p>
+                Replaces slow Excel sheets shared over screen share or WhatsApp for local sports tournaments and fantasy drafts with code-based room onboarding (only the host creates an account) and a synchronized 1–2–3 countdown bidding engine built to prevent race conditions and device-clock drift.
+              </p>
+              <ul>
+                <li>Tech Stack: Real-time state synchronization, code-based room workflows, Vercel</li>
+                <li>Traction: ~150 clicks on opening day</li>
+                <li>Live Demo: <a href="https://squadx-alpha.vercel.app">https://squadx-alpha.vercel.app</a></li>
+              </ul>
+            </article>
+
+            <article>
+              <h3>GroVize Merchant — B2B Inventory &amp; Billing MVP (Post-Mortem Case Study)</h3>
+              <p>
+                Desktop-web application helping Kirana shopkeepers manage inventory and run digital billing, validated through 30+ in-person interviews with shopkeepers and cafe owners. GroVize did not scale and is documented as a structured post-mortem on merchant adoption barriers, distribution reality, and unit economics.
+              </p>
+              <ul>
+                <li>Tech Stack: TypeScript, JavaScript, React, low-code tooling, AI logic integration, Vercel</li>
+                <li>Live Demo: <a href="https://gro-vize-frontend.vercel.app/">https://gro-vize-frontend.vercel.app/</a></li>
+              </ul>
+            </article>
+
+            <article>
+              <h3>GroVize Mart — Hyperlocal Marketplace Prototype</h3>
+              <p>
+                Customer-facing hyperlocal ordering interface designed for discovering and ordering directly from nearby retailers with a mobile-first UX.
+              </p>
+              <ul>
+                <li>Tech Stack: TypeScript, React 19, Framer Motion, Firebase, Figma, Vercel</li>
+                <li>Live Demo: <a href="https://gro-vize-mart.vercel.app/">https://gro-vize-mart.vercel.app/</a></li>
+              </ul>
+            </article>
+
+            <article>
+              <h3>GroVize — Official Website</h3>
+              <p>
+                Official landing page created to share the GroVize product vision with investors, incubators, and early beta testers.
+              </p>
+              <ul>
+                <li>Tech Stack: React (Vite), TypeScript, Tailwind CSS, Webflow / no-code CMS</li>
+                <li>Live Demo: <a href="https://grovize.in/">https://grovize.in/</a></li>
+              </ul>
+            </article>
+          </section>
+
+          <section>
+            <h2>Skills &amp; Toolkit</h2>
+            <ul>
+              <li>Product Management: PRDs, Roadmap Planning, MoSCoW / RICE Prioritization, A/B Testing, User Personas &amp; Journey Mapping, Agile/Scrum</li>
+              <li>Engineering: TypeScript, JavaScript, React 19, Vite, Tailwind CSS, Framer Motion, Firebase, AI Prompt Engineering, Rapid Prototyping</li>
+              <li>Tools: Vercel, Cursor, Bolt, v0, Figma, Webflow, Adalo, MS Excel, MS Word</li>
+              <li>Leadership: Strategic Thinking, Cross-Functional Team Leadership, B2B Sales &amp; Negotiation, Public Speaking</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Contact</h2>
+            <ul>
+              <li>Email: <a href="mailto:yashmishra1102005@gmail.com">yashmishra1102005@gmail.com</a></li>
+              <li>Phone: <a href="tel:+918840222181">+91 8840222181</a></li>
+              <li>GitHub: <a href="https://github.com/mishrayash01">https://github.com/mishrayash01</a></li>
+              <li>LinkedIn: <a href="https://www.linkedin.com/in/yash-mishra-b90782332/">https://www.linkedin.com/in/yash-mishra-b90782332/</a></li>
+            </ul>
+          </section>
+        </main>
+
+        <footer>
+          <p>Read the plain-Markdown AI summary at <a href="/llms.txt">/llms.txt</a>.</p>
+        </footer>
+      </div>
+    </div>
     <script type="module" src="/src/react-app/main.tsx"></script>
   </body>
 </html>
